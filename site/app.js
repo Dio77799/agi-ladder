@@ -1,5 +1,60 @@
 (() => {
   "use strict";
+
+  // Theme management
+  const THEME_STORE = "agi-ladder-theme";
+  const themeToggle = document.querySelector("#theme-toggle");
+  const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_STORE);
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+      return null;
+    }
+  }
+
+  let savedTheme = getSavedTheme();
+  let hasUserPreference = savedTheme !== null;
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+
+    if (themeToggle) {
+      const nextTheme = theme === "dark" ? "light" : "dark";
+
+      themeToggle.textContent = nextTheme === "light" ? "☀ Light" : "☾ Dark";
+      themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+      themeToggle.title = `Switch to ${nextTheme} theme`;
+    }
+  }
+
+  // Use saved preference, or follow the operating system
+  applyTheme(savedTheme || (systemTheme.matches ? "light" : "dark"));
+
+  // Handle manual theme switching
+  themeToggle?.addEventListener("click", () => {
+    const currentTheme = document.documentElement.dataset.theme;
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(nextTheme);
+    hasUserPreference = true;
+
+    try {
+      localStorage.setItem(THEME_STORE, nextTheme);
+    } catch {
+      // Theme still works for this session if storage is unavailable.
+    }
+  });
+
+  // Follow system changes only when the user has no saved preference
+  systemTheme.addEventListener("change", (event) => {
+    if (!hasUserPreference) {
+      applyTheme(event.matches ? "light" : "dark");
+    }
+  });
+
   const D = window.LADDER;
   if (!D) {
     document.body.insertAdjacentHTML("afterbegin", "<p style='padding:1rem'>Run <code>python scripts/build.py</code> to create data.js.</p>");
