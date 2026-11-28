@@ -9,12 +9,14 @@ from __future__ import annotations
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import common
 
-LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)|(https?://[^\s)<>\"'`\]]+)")
+# Markdown links may contain one level of balanced parentheses, as in Wikipedia URLs.
+LINK = re.compile(r"\[[^\]]*\]\(((?:[^()\s]|\([^()\s]*\))+)\)|(https?://(?:[^\s()<>\"'`\]]|\([^\s()]*\))+)")
 CODE = re.compile(r"```.*?```|`[^`\n]+`", re.S)  # examples inside code are not links
 SKIP = ("github.com/Dio77799/agi-ladder", "dio77799.github.io/agi-ladder", "coderabbit.ai/integrations")
 WARN_CODES = {401, 403, 429}
@@ -34,8 +36,9 @@ def collect() -> tuple[set[str], list[str]]:
             elif target.startswith(("#", "mailto:")):
                 continue
             else:
-                local = target.split("#", 1)[0]
-                if local and not (path.parent / local).exists():
+                local = urllib.parse.unquote(target.split("#", 1)[0].split("?", 1)[0])
+                base = common.ROOT if local.startswith("/") else path.parent   # /x means repo root on GitHub
+                if local and not (base / local.lstrip("/")).exists():
                     errors.append(f"{path.relative_to(common.ROOT).as_posix()}: broken relative link `{target}`")
     return web, errors
 

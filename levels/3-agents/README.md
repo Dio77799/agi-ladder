@@ -41,9 +41,12 @@ tools = [{
 
 def read_file(path):
     p = pathlib.Path(path).resolve()
-    if pathlib.Path.cwd() not in p.parents:          # safe limit: stay inside the project
-        return "Refused: outside the project folder."
-    return p.read_text(encoding="utf-8")[:20000]
+    if not p.is_relative_to(pathlib.Path.cwd().resolve()):   # safe limit: stay inside the project
+        return "Refused: outside the project folder.", True
+    try:
+        return p.read_text(encoding="utf-8")[:20000], False
+    except (OSError, UnicodeDecodeError) as exc:              # errors go back to the model, not crash the loop
+        return f"Error: {exc}", True
 
 messages = [{"role": "user", "content": "Read README.md and list the setup steps."}]
 while True:
@@ -52,8 +55,11 @@ while True:
     if reply.stop_reason != "tool_use":
         print(reply.content[0].text)
         break
-    results = [{"type": "tool_result", "tool_use_id": b.id, "content": read_file(**b.input)}
-               for b in reply.content if b.type == "tool_use"]
+    results = []
+    for b in reply.content:
+        if b.type == "tool_use":
+            text, failed = read_file(**b.input)
+            results.append({"type": "tool_result", "tool_use_id": b.id, "content": text, "is_error": failed})
     messages.append({"role": "user", "content": results})
 ```
 

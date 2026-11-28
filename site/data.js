@@ -314,7 +314,7 @@ window.LADDER = {
     "handoff"
    ],
    "summary": "Ends any agent's work with a short report the next agent or person can act on.",
-   "prompt": "```text\nYou are finishing your part of the work. Write a handoff for whoever continues. At most 200 words.",
+   "prompt": "You are finishing your part of the work. Write a handoff for whoever continues. At most 200 words.\n\n## Done\nWhat you did, in bullet points.\n\n## Evidence\nCommands you ran and their result, file paths, links. Only things that can be checked.\n\n## Open\nWhat is not done, what failed, and what you are unsure about.\n\n## Next\nThe single next step, and who should do it.\n\nDo not include your reasoning process or anything that cannot be verified.",
    "example": "Use it as the last instruction for every agent in a pipeline. You get handoffs like: \"Done: fixed the date\nparser. Evidence: 42 tests pass, `tests/test_dates.py`. Open: time zones not covered. Next: reviewer checks the\nedge case in line 88.\"",
    "url": "https://github.com/Dio77799/agi-ladder/blob/main/prompts/5-write-a-handoff.md"
   }

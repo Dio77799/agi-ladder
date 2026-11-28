@@ -16,7 +16,7 @@ AGI Ladder is small today and built to grow. These rules exist from day one so t
 1. **Issue first.** Every change from outside the maintainer team starts as an issue using one of the templates.
 2. **Approval.** A maintainer reviews the proposal within 7 days and adds the `approved` label, asks for changes, or
    closes it with a reason. No label, no pull request.
-3. **Pull request.** It must say `Closes #<issue>`. A bot closes the check if the issue is not approved.
+3. **Pull request.** It must say `Closes #<issue>`. If the issue is not approved, the approval check fails and a maintainer closes the pull request.
 4. **Review.** CodeRabbit reviews first. Then one maintainer approval is needed; changes to `GOVERNANCE.md`,
    `LICENSE` or `.github/` need both maintainers.
 5. **Merge.** Squash merge, with the contributor credited.

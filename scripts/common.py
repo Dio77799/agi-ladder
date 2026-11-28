@@ -25,13 +25,25 @@ def split_front_matter(text: str) -> tuple[dict, str]:
     block, body = text[4:end], text[end + 4:].lstrip("\n")
     data: dict = {}
     parent = None
-    for line in block.splitlines():
+    lines = block.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         nested = line.startswith((" ", "\t"))
+        indent = len(line) - len(line.lstrip())
         key, _, value = line.strip().partition(":")
         value = value.strip()
-        if value.startswith("[") and value.endswith("]"):
+        if value in (">", ">-", "|", "|-"):
+            # Block scalar: collect the following lines that are more indented than the key.
+            parts = []
+            while i < len(lines) and (not lines[i].strip() or len(lines[i]) - len(lines[i].lstrip()) > indent):
+                parts.append(lines[i].strip())
+                i += 1
+            value = (" " if value.startswith(">") else "\n").join(p for p in parts if p)
+        elif value.startswith("[") and value.endswith("]"):
             value = [v.strip().strip("\"'") for v in value[1:-1].split(",") if v.strip()]
         elif isinstance(value, str):
             value = value.strip("\"'")
@@ -47,9 +59,19 @@ def split_front_matter(text: str) -> tuple[dict, str]:
 
 
 def section(body: str, heading: str) -> str:
-    """Text under a `## heading` until the next `## `."""
-    match = re.search(rf"^## {re.escape(heading)}\s*\n(.*?)(?=^## |\Z)", body, re.S | re.M)
-    return match.group(1).strip() if match else ""
+    """Text under a `## heading` until the next `## ` heading. Headings inside code fences do not count."""
+    out, inside, fence = [], False, False
+    for line in body.splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        if not fence and line.startswith("## "):
+            if inside:
+                break
+            inside = line[3:].strip() == heading
+            continue
+        if inside:
+            out.append(line)
+    return "\n".join(out).strip()
 
 
 def first_code_block(text: str) -> str:

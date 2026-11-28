@@ -4,8 +4,8 @@ Thanks for helping people climb the ladder. Please read this once; it is short.
 
 ## The one rule
 
-**Open an issue first and wait for the `approved` label.** Pull requests without an approved issue are closed by
-the approval check. Typos and broken links are the exception: send those directly.
+**Open an issue first and wait for the `approved` label.** Pull requests without an approved issue fail the
+approval check and a maintainer closes them. Typos and broken links are the exception: send those directly.
 
 ## What we want
 

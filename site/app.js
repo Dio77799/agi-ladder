@@ -16,7 +16,9 @@
   $("#propose-link").href = D.repo + "/issues/new/choose";
 
   // Progress (saved only in this browser)
-  const climbed = new Set(JSON.parse(localStorage.getItem(STORE) || "[]"));
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(STORE) || "[]"); } catch { saved = []; }
+  const climbed = new Set(Array.isArray(saved) ? saved.filter(n => [1, 2, 3, 4, 5].includes(n)) : []);
   function saveProgress() {
     localStorage.setItem(STORE, JSON.stringify([...climbed]));
     const n = climbed.size;

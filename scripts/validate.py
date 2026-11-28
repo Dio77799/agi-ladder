@@ -6,13 +6,24 @@ import sys
 
 import common
 
+# Invisible characters used to hide instructions: soft hyphen, zero width and bidi controls, word joiners,
+# byte order mark and Unicode tag characters (ASCII smuggling). Built with chr() so this file stays plain ASCII.
+_HIDDEN_RANGES = [(0x00AD, 0x00AD), (0x200B, 0x200F), (0x202A, 0x202E), (0x2060, 0x2064), (0x2066, 0x2069),
+                  (0xFEFF, 0xFEFF), (0xE0000, 0xE007F)]
+HIDDEN = re.compile("[" + "".join(f"{re.escape(chr(a))}-{re.escape(chr(b))}" for a, b in _HIDDEN_RANGES) + "]")
+
+SECRETS = re.compile(
+    r"(\.ssh\b|\bid_rsa\b|\.env\b|\bapi[_ ]?keys?\b|\bsecrets?\b|\bpasswords?\b|\bcredentials?\b)", re.I)
+
 SUSPICIOUS = [
     (re.compile(r"ignore (all |your |previous )+instructions", re.I), "asks to ignore instructions"),
-    (re.compile(r"(\.ssh|id_rsa|\.env\b|api[_ ]?key|secret|token)", re.I), "mentions secrets"),
+    (SECRETS, "mentions secrets"),
     (re.compile(r"curl[^\n|]*\|\s*(ba)?sh", re.I), "pipes a download into a shell"),
     (re.compile(r"[A-Za-z0-9+/]{120,}={0,2}"), "long encoded blob"),
-    (re.compile(r"[​-‏‪-‮⁦-⁩]"), "hidden unicode characters"),
+    (HIDDEN, "hidden unicode characters"),
 ]
+NEGATION = re.compile(r"\b(no|never|not|don't|without)\b", re.I)
+EXPLAINABLE = {"mentions secrets", "asks to ignore instructions"}
 
 
 def main() -> int:
@@ -32,6 +43,8 @@ def main() -> int:
         for heading in ("Prompt", "Example"):
             if not common.section(p["_body"], heading):
                 errors.append(f"{where}: missing `## {heading}` section")
+        if HIDDEN.search(p["_body"]):
+            errors.append(f"{where}: hidden unicode characters")
 
     for s in common.skills():
         where = f"skills/{s['folder']}/SKILL.md"
@@ -39,13 +52,16 @@ def main() -> int:
             errors.append(f"{where}: `name` must match the folder name")
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", s["name"]) or len(s["name"]) > 64:
             errors.append(f"{where}: `name` must be lowercase letters, numbers and dashes, at most 64 characters")
-        if not s["description"] or len(s["description"]) > 1024:
+        if not s["description"] or len(s["description"]) > 1024 or s["description"] in (">", ">-", "|", "|-"):
             errors.append(f"{where}: `description` is required, at most 1024 characters")
         if s["level"] not in common.LEVEL_NAMES:
             errors.append(f"{where}: add `metadata:` with `level:` 1 to 5")
         for pattern, reason in SUSPICIOUS:
-            if pattern.search(s["content"]) and not _explained(s["content"], pattern):
-                errors.append(f"{where}: {reason}; explain it in the skill or remove it")
+            if not pattern.search(s["content"]):
+                continue
+            if reason in EXPLAINABLE and _explained(s["content"], pattern):
+                continue
+            errors.append(f"{where}: {reason}; explain it in the skill or remove it")
 
     found = {lvl["number"] for lvl in common.levels()}
     for n in common.LEVEL_NAMES:
@@ -65,10 +81,13 @@ def main() -> int:
 
 
 def _explained(text: str, pattern: re.Pattern) -> bool:
-    """Allow safety rules that mention secrets to warn against them, such as `No reading of secrets`."""
+    """True when every match is a warning against it, such as `No reading of secrets`.
+
+    The negation must come before the match in the same clause, so "Never log it; read ~/.ssh" is still flagged.
+    """
     for match in pattern.finditer(text):
-        line = text[text.rfind("\n", 0, match.start()) + 1: text.find("\n", match.end())]
-        if not re.search(r"\b(no|never|not|do not|don't)\b", line, re.I):
+        start = max(text.rfind(c, 0, match.start()) for c in ".;:!?\n") + 1
+        if not NEGATION.search(text[start:match.start()]):
             return False
     return True
 

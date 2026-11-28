@@ -7,7 +7,7 @@
 Five levels. Real lessons, copy and paste prompts, ready to use skills, and the best official resources in one place.
 Free, open source, MIT.
 
-[**Open the visual guide**](https://dio77799.github.io/agi-ladder/) · [Find your level](https://dio77799.github.io/agi-ladder/#quiz) · [Prompt library](prompts/) · [Skills](skills/) · [Awesome list](awesome/)
+[**Open the visual guide**](https://dio77799.github.io/agi-ladder/) · [Find your level](https://dio77799.github.io/agi-ladder/#quiz) · [Prompt library](prompts/) · [Skills](skills/) · [Awesome list](awesome/) · [Roadmap](ROADMAP.md)
 
 </div>
 
