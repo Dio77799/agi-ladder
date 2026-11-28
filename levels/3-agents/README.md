@@ -58,7 +58,7 @@ while True:
     results = []
     for b in reply.content:
         if b.type == "tool_use":
-            text, failed = read_file(**b.input)
+            text, failed = read_file(str(b.input.get("path", "")))
             results.append({"type": "tool_result", "tool_use_id": b.id, "content": text, "is_error": failed})
     messages.append({"role": "user", "content": results})
 ```
