@@ -1,0 +1,39 @@
+name: Propose content
+description: A new lesson, prompt, skill or link. A maintainer approves it before you open a pull request.
+labels: ["proposal"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you want to add?
+      options: [Lesson, Prompt, Skill, Awesome link, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options: ["1 Chatbots", "2 Reasoners", "3 Agents", "4 Innovators", "5 Organizations", "Not level specific"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: What it teaches or does, and who it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: Links that back up what you will write.
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the repo and this is not already covered.
+          required: true
+        - label: I will wait for the approved label before opening a pull request.
+          required: true

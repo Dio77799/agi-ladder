@@ -1,0 +1,21 @@
+name: Fix something
+description: A mistake, an outdated fact, a broken prompt or skill.
+labels: ["fix"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: File or page
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong and what it should say
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: An official link that shows the correct information.

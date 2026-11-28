@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGI Ladder · From prompts to organizations of agents</title>
+  <meta name="description" content="Climb from your first prompt to running an organization of agents. Five levels, free lessons, copy and paste prompts and ready to use skills.">
+  <meta property="og:title" content="AGI Ladder">
+  <meta property="og:description" content="Five levels from chatbots to organizations of agents. Free and open source.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='7' y='2' width='3' height='28' rx='1.5' fill='%2338bdf8'/><rect x='22' y='2' width='3' height='28' rx='1.5' fill='%23f472b6'/><rect x='8' y='7' width='16' height='3' fill='%23a78bfa'/><rect x='8' y='15' width='16' height='3' fill='%2334d399'/><rect x='8' y='23' width='16' height='3' fill='%23fbbf24'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AGI Ladder</a>
+    <nav>
+      <a href="#ladder">Levels</a>
+      <a href="#quiz">Find your level</a>
+      <a href="#library">Library</a>
+      <a href="#awesome">Awesome</a>
+      <a class="gh" id="gh-link" href="https://github.com/Dio77799/agi-ladder">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Free · Open source · MIT</p>
+      <h1>Climb from your first prompt<br>to an <span class="grad">organization of agents</span>.</h1>
+      <p class="lead">Five levels, from chatbots to AI that works as a team. Practical lessons with official sources,
+        prompts you can copy in one click and skills you can install today.</p>
+      <div class="cta">
+        <a class="btn primary" href="#ladder">Start climbing</a>
+        <a class="btn" href="#quiz">Find your level</a>
+        <a class="btn" href="#library">Grab a prompt</a>
+      </div>
+      <div class="progress" aria-live="polite">
+        <div class="progress-bar"><span id="progress-fill"></span></div>
+        <p id="progress-text">You have not climbed any level yet.</p>
+      </div>
+    </section>
+
+    <section id="ladder" class="block">
+      <h2>The ladder</h2>
+      <p class="sub">Each level adds one ability. Click a rung to see its lessons, prompts and skills.</p>
+      <div class="ladder" id="ladder-list"></div>
+    </section>
+
+    <section id="quiz" class="block">
+      <h2>Find your level</h2>
+      <p class="sub">Five honest questions. Your first "not yet" is where you start.</p>
+      <div class="quiz" id="quiz-box"></div>
+    </section>
+
+    <section id="library" class="block">
+      <h2>Grab and go</h2>
+      <p class="sub">Copy a prompt or a skill. Filter by level or search.</p>
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab active" data-tab="prompts">Prompts</button>
+          <button role="tab" class="tab" data-tab="skills">Skills</button>
+        </div>
+        <input id="search" type="search" placeholder="Search: reasoning, tools, evals..." aria-label="Search the library">
+        <div class="chips" id="level-chips"></div>
+      </div>
+      <div class="grid" id="library-grid"></div>
+      <p class="empty" id="library-empty" hidden>Nothing found. Try another word, or <a id="propose-link" href="#">propose it</a>.</p>
+    </section>
+
+    <section id="awesome" class="block">
+      <h2>Awesome</h2>
+      <p class="sub">The best skills, tools and guides, always linked to the official source.</p>
+      <div class="awesome" id="awesome-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>AGI Ladder is MIT licensed and built by its community.
+      <a id="contrib-link" href="https://github.com/Dio77799/agi-ladder/blob/main/CONTRIBUTING.md">Contribute</a> ·
+      <a id="gov-link" href="https://github.com/Dio77799/agi-ladder/blob/main/GOVERNANCE.md">Governance</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

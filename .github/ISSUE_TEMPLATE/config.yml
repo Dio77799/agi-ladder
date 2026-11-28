@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/Dio77799/agi-ladder/discussions
+    about: Ask anything or share what you built in Discussions.
+  - name: Security problem in a skill or prompt
+    url: https://github.com/Dio77799/agi-ladder/security/advisories/new
+    about: Report it privately.

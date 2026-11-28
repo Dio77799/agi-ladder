@@ -1,0 +1,6 @@
+# Both maintainers review everything by default.
+*                 @Dio77799 @joshuakaiser
+# Governance and automation need the lead maintainer.
+/GOVERNANCE.md    @Dio77799
+/LICENSE          @Dio77799
+/.github/         @Dio77799
