@@ -15,7 +15,8 @@ Where AGI Ladder is going. Pick anything here, open a proposal and say you want 
 - [ ] At least 8 lessons per level
 - [ ] 50 prompts and 15 skills, each with a tested example
 - [ ] A project at the end of each level that uses everything in it
-- [ ] Light theme and a page per level in the visual guide
+- [x] Light theme in the visual guide (#6)
+- [ ] A page per level in the visual guide
 
 ## v0.3 · Practice
 
