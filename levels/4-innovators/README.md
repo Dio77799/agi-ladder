@@ -165,7 +165,7 @@ and you can compare the result against it.
 
 Then turn the spec into a plan and tasks, and implement one task at a time against it.
 
-**Worked example.** "Add webhook delivery." The first draft says "send the event to the customer URL". A good spec
+**Worked example.** "Add webhook delivery" (the same example the EGM README uses). The first draft says "send the event to the customer URL". A good spec
 answers the questions that draft hides:
 
 ```text

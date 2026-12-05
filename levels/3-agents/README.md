@@ -263,8 +263,8 @@ across conversations.
 **Worked example.** [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) is an MCP server that
 indexes a repository into a persistent local knowledge graph. Its README describes tools such as `search_graph`,
 `trace_path` (callers and callees), `detect_changes` (which symbols a diff affects) and `get_code_snippet`. Its
-preprint on 31 repositories reports about 10 times fewer tokens and 2.1 times fewer tool calls than exploring
-file by file, for the workloads it measured ([arXiv 2603.27277](https://arxiv.org/abs/2603.27277)).
+preprint on 31 repositories reports about 10 times fewer tokens and 2.1 times fewer tool calls than an agent
+exploring file by file, at 83% answer quality against 92% for that agent: cheaper, but not free of trade offs ([arXiv 2603.27277](https://arxiv.org/abs/2603.27277)).
 
 ```text
 Question: "What breaks if I change ProcessOrder?"

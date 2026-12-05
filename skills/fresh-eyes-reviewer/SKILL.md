@@ -27,7 +27,8 @@ For a design document or plan:
 4. Risks in the plan: missing failure cases, missing tests, steps in the wrong order.
 
 For a code change:
-1. Run the checks yourself (tests, linters, build) and keep the output.
+1. Run the checks yourself (tests, linters, build) and keep the output. Run code you did not write in a sandbox
+   or container, never on your main machine.
 2. Compare the change with the spec or issue it claims to solve.
 3. Look for what the diff did not touch but should have (callers, docs, config).
 

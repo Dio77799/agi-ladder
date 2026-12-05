@@ -147,7 +147,7 @@ tool.
 | Version | Change | Result on 5 notes |
 |---|---|---|
 | v1 | first draft | 3 good, 2 missed owners |
-| v2 | "every item has an owner, or `owner: unknown`" | 5 good, 1 invented a date |
+| v2 | "every item has an owner, or `owner: unknown`" | 4 good, 1 invented a date |
 | v3 | "use only dates written in the notes" | 5 good |
 
 **Common mistake.** Changing three things at once, or testing only on the input you wrote the prompt for. You do
