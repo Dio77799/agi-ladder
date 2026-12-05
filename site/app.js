@@ -267,6 +267,7 @@
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     try {
+      if (file.size > 200000) throw new Error("too big");
       const data = JSON.parse(await file.text());
       const ids = Array.isArray(data) ? data : data.done;
       if (!Array.isArray(ids)) throw new Error("no list");
@@ -600,7 +601,7 @@
   $("#palette-open").addEventListener("click", openPalette);
   $$("[data-open-palette]").forEach(b => b.addEventListener("click", openPalette));
   document.addEventListener("keydown", e => {
-    const typing = e.target.closest && e.target.closest("input, textarea, select, [contenteditable='true']");
+    const typing = e.target.closest && e.target.closest("input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable='true']");
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.open ? closePalette() : openPalette(); }
     else if (e.key === "/" && !typing && !palette.open && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); openPalette(); }
   });
