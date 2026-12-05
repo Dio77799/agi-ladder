@@ -37,6 +37,17 @@ Read any third party skill before you install it: a skill is instructions your a
 - [GitHub MCP server](https://github.com/github/github-mcp-server): issues, pull requests and code from GitHub, by GitHub.
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp): browser automation for agents, by Microsoft.
 
+## Memory and context
+
+- [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp): an MCP server that indexes a repository into a local knowledge graph, so an agent can ask who calls a function instead of reading file after file. Read what its installer adds to your agents before you run it.
+- [Memory tool (Anthropic)](https://docs.claude.com/en/docs/agents-and-tools/tool-use/memory-tool): lets Claude keep notes in files across conversations.
+- [Effective context engineering (Anthropic)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): what to keep, summarize or load on demand in an agent's context.
+
+## Design and review
+
+- [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model): a plugin from Google (not an officially supported product) where an agent with full context drafts the spec and reviewers with fresh contexts check it.
+- [GitHub Spec Kit](https://github.com/github/spec-kit): a toolkit for spec driven development with coding agents.
+
 ## Agent frameworks
 
 - [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview): the harness behind Claude Code, as a library.

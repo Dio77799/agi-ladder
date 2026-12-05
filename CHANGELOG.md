@@ -2,6 +2,16 @@
 
 All notable changes to AGI Ladder.
 
+## Unreleased
+
+### Added
+- Deeper lessons: every lesson now says why it matters, how to do it, a worked example, the usual mistake and how to spot it, and an official source.
+- New lessons. Level 2: verify before you trust, calibrated uncertainty, break the problem down. Level 3: context engineering, memory for agents (retrieval versus a code knowledge graph), evals for agents. Level 4: write the spec before the code, design with an elephant and review with a goldfish, keep the spec and the code in sync. Level 5: fresh eyes as a gate, budgets (one session, one job), who approves what.
+- New exercises for the new lessons, including a hands on elephant and goldfish review with fresh subagents and a drift hunt.
+- Prompts: Verify before you answer, Pack the context, Design with an elephant, Review with a goldfish.
+- Skill: `fresh-eyes-reviewer`.
+- Awesome: new sections "Memory and context" and "Design and review", with the Elephant Goldfish Model, `codebase-memory-mcp` and GitHub Spec Kit.
+
 ## v0.1.0 · Foundation (30 Nov 2026)
 
 First release. Everything in the v0.1 part of the [roadmap](ROADMAP.md) is in.
