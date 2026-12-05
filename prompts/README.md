@@ -13,10 +13,14 @@ Browse them with search and one click copy in the [visual guide](https://dio7779
 | 2 Reasoners | [Answer only from sources](2-answer-only-from-sources.md) | Grounds every claim in the documents you give, with quotes, and allows "not in the sources". |
 | 2 Reasoners | [Red team my plan](2-red-team-my-plan.md) | Finds the weakest points of a plan before reality does. |
 | 2 Reasoners | [Think, then answer](2-think-then-answer.md) | Separates reasoning from the final answer so you can check the logic and use the result directly. |
+| 2 Reasoners | [Verify before you answer](2-verify-before-you-answer.md) | Checks every claim in a draft with independent questions, then keeps only what passed. |
+| 3 Agents | [Pack the context](3-pack-the-context.md) | Turns a long session into a short context brief that a new session or subagent can start from. |
 | 3 Agents | [Plan before acting](3-plan-before-acting.md) | System prompt block that makes an agent plan, ask before risky steps and report with evidence. |
 | 3 Agents | [Write a tool description](3-write-a-tool-description.md) | Writes the name, description and JSON schema of a tool so an agent uses it correctly. |
 | 4 Innovators | [Build my evaluator](4-build-my-evaluator.md) | Designs the test that decides if a result is better, before you generate anything. |
+| 4 Innovators | [Design with an elephant](4-design-with-an-elephant.md) | Turns a long design conversation into a spec that a reviewer with no context can check. |
 | 4 Innovators | [Idea storm with constraints](4-idea-storm-with-constraints.md) | Generates truly different ideas, then ranks them by how cheaply each can be tested. |
+| 4 Innovators | [Review with a goldfish](4-review-with-a-goldfish.md) | Reviews a design document with fresh eyes, using only the document and the files it references. |
 | 5 Organizations | [Design my agent team](5-design-my-agent-team.md) | Turns a process into a team of agents with roles, tools, handoffs and human gates. |
 | 5 Organizations | [Write a handoff](5-write-a-handoff.md) | Ends any agent's work with a short report the next agent or person can act on. |
 

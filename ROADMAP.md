@@ -12,7 +12,8 @@ Where AGI Ladder is going. Pick anything here, open a proposal and say you want 
 
 ## v0.2 · Depth
 
-- [ ] At least 8 lessons per level
+- [ ] At least 8 lessons per level (levels 2 to 5 have 8 or more; level 1 is next)
+- [x] Every lesson with a worked example, the usual mistake and an official source
 - [ ] 50 prompts and 15 skills, each with a tested example
 - [ ] A project at the end of each level that uses everything in it
 - [x] Light theme in the visual guide (#6)
