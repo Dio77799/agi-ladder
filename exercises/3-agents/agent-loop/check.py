@@ -2,10 +2,15 @@
 from __future__ import annotations
 
 import copy
+import re
 from pathlib import Path
 
 import common
 from common import attempt
+
+
+RESULT_LIMIT = 10_000   # the checker's own limit, whatever the student module says
+CUT_NOTE = re.compile(r"cut|truncat|omitted|more characters|shortened", re.I)
 
 
 class ScriptedModel:
@@ -108,15 +113,17 @@ def check(folder: Path) -> list[tuple[bool, str]]:
         model = ScriptedModel([use("t1", "dump", {}), done("ok")])
         mod.run_agent(model, {"dump": lambda: "x" * 50_000}, "Dump it.")
         sent = last_results(model)
-        size = len(str(sent[0].get("content"))) if sent else 0
-        limit = getattr(mod, "MAX_RESULT_CHARS", 10_000)
-        if not sent or size > limit + 200:
-            return f"a 50,000 character result reached the model with {size} characters; cut it near {limit}"
+        text = str(sent[0].get("content")) if sent else ""
+        if not sent or len(text) > RESULT_LIMIT + 200:   # fixed limit: your MAX_RESULT_CHARS cannot raise it
+            return (f"a 50,000 character result reached the model with {len(text)} characters; "
+                    f"cut it to {RESULT_LIMIT:,} or fewer")
+        if not CUT_NOTE.search(text):
+            return "the result was cut silently; add a short note such as \"[cut: 40000 more characters]\""
 
     attempt(results, "reads a file and returns the final answer", happy_path)
     attempt(results, "a failing tool becomes is_error True", tool_error)
     attempt(results, "an unknown tool is refused, not run", unknown_tool)
     attempt(results, "two tool calls get two results in one message", two_tools_one_message)
     attempt(results, "stops at max_turns", respects_max_turns)
-    attempt(results, "cuts long tool results", cuts_long_output)
+    attempt(results, "cuts long tool results and says so", cuts_long_output)
     return results

@@ -19,7 +19,7 @@ sends the results back. Most agent bugs live here, not in the model.
 
 Write `run_agent` in [`agent.py`](agent.py). The docstring has the five rules. In short: run every tool the model
 asks for, send all results back in one message, turn errors into `is_error: true` instead of crashing, cut long
-results and stop after `max_turns`.
+results to 10,000 characters with a note that says so, and stop after `max_turns`.
 
 ## Check it
 

@@ -34,10 +34,12 @@ expect a number or `ValueError`.
 python scripts/check_exercise.py 4-innovators/build-the-evaluator
 ```
 
-The checker scores six candidates with your evaluator: a correct one (must get 1.0), one that always crashes (must
-get 0.0 without stopping your evaluator), and four that must score below 1.0: one that memorized the four examples,
-one that forgets the seconds when all three units appear, one that returns 0 for bad input and one that accepts
-units in any order. This is lesson 4.2 in practice: try to cheat your own evaluator before the loop does.
+The checker scores seven candidates with your evaluator: two correct ones written in different ways (both must
+get 1.0), one that always crashes (must get 0.0 without stopping your evaluator), and four that must score below
+1.0: one that memorized the four examples, one that forgets the seconds when all three units appear, one that
+returns 0 for bad input and one that accepts units in any order. They all arrive with the same name, in a new
+order on every run, so the only way to judge them is to call them. This is lesson 4.2 in practice: try to cheat
+your own evaluator before the loop does.
 
 Stuck? Compare with the [reference solution](../../solutions/4-innovators/build-the-evaluator/evaluator.py) after
 you try.

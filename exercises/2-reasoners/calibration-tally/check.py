@@ -62,6 +62,17 @@ def check(folder: Path) -> list[tuple[bool, str]]:
         if mod.is_calibrated({"high": row(10, 6), "medium": row(6, 4), "low": row(4, 1)}) is not False:
             return "high right 6 of 10 times is worse than medium (4 of 6): the labels are decoration"
 
+    def medium_below_low():
+        if mod.is_calibrated({"high": row(10, 9), "medium": row(6, 2), "low": row(4, 2)}) is not False:
+            return "medium right 2 of 6 times is worse than low (2 of 4): check every pair, not only high"
+        if mod.is_calibrated({"high": row(10, 5), "medium": row(6, 3), "low": row(4, 1)}) is not False:
+            return "high and medium are both right half the time: equal is not better"
+
+    def uses_accuracy():
+        if mod.is_calibrated({"high": row(6, 6), "medium": row(10, 7), "low": row(20, 4)}) is not True:
+            return ("high 6/6, medium 7/10, low 4/20 is calibrated: compare accuracy (correct divided by claims), "
+                    "not the number of correct answers")
+
     def skips_empty():
         if mod.is_calibrated({"high": row(5, 5), "medium": row(0, 0), "low": row(5, 1)}) is not True:
             return "skip labels with no claims: high 5/5 and low 1/5 are in the right order"
@@ -73,5 +84,7 @@ def check(folder: Path) -> list[tuple[bool, str]]:
     attempt(results, "accuracy divides correct by claims", accuracy_works)
     attempt(results, "is_calibrated accepts the lesson table", calibrated_lesson_table)
     attempt(results, "is_calibrated catches decoration labels", decoration_table)
+    attempt(results, "is_calibrated catches medium below low and ties", medium_below_low)
+    attempt(results, "is_calibrated compares accuracy, not counts", uses_accuracy)
     attempt(results, "is_calibrated skips empty labels", skips_empty)
     return results

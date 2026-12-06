@@ -7,7 +7,8 @@ Usage:
   python scripts/check_exercise.py --all --solution              check every reference solution
 
 Each exercise folder has a `check.py` with `check(folder) -> list of (passed, message)`.
-The exit code is 0 when every check passes, 1 otherwise.
+Each test has a time limit (common.TEST_SECONDS) and so does the whole check (CHECK_SECONDS), so an endless loop
+in your code becomes a failed check instead of a hang. The exit code is 0 when every check passes, 1 otherwise.
 """
 from __future__ import annotations
 
@@ -17,6 +18,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True   # keep exercise folders clean of __pycache__
 
 import common  # noqa: E402
+
+CHECK_SECONDS = 60   # a whole exercise; each single test also has its own limit (common.TEST_SECONDS)
 
 
 def find(name: str) -> dict | None:
@@ -36,11 +39,14 @@ def run(ex: dict, solution: bool = False) -> list[tuple[bool, str]]:
     if not folder.is_dir():
         return [(False, f"folder not found: {folder.relative_to(common.ROOT).as_posix()}")]
     checker = common.load_module(ex["_folder"] / "check.py", "check")
-    try:
-        results = list(checker.check(folder))
-    except Exception as exc:  # the checker itself must never crash on bad student work, but just in case
-        return [(False, f"the checker stopped: {type(exc).__name__}: {exc}")]
-    return results or [(False, "no checks ran")]
+    # The whole check runs with a time limit too, so code that loops while it loads cannot hang the run.
+    status, value = common.run_with_timeout(lambda: list(checker.check(folder)), CHECK_SECONDS)
+    if status == "timeout":
+        return [(False, f"the check was still running after {CHECK_SECONDS} seconds; look for a loop that never "
+                        "ends, also at the top level of your file")]
+    if status == "error":  # the checker must never crash on bad student work, but just in case
+        return [(False, f"the checker stopped: {type(value).__name__}: {value}")]
+    return value or [(False, "no checks ran")]
 
 
 def report(ex: dict, results: list[tuple[bool, str]], solution: bool) -> bool:

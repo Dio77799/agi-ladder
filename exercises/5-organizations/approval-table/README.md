@@ -26,7 +26,8 @@ In [`policy.json`](policy.json), give every action one gate, the lightest one th
 | `human` | a human approves, every time |
 | `owner` | only the owner of the project |
 
-Then decide whether the agent that did the work may approve it (`author_can_approve_own_work`).
+Then decide whether the agent that did the work may approve it (`author_can_approve_own_work`). Keep the ten
+actions as they are: an extra action with a free pass is exactly the hole a table should close.
 
 ## Check it
 

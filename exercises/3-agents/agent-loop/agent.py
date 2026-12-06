@@ -27,6 +27,7 @@ def run_agent(model, tools, task, max_turns=8):
     4. Otherwise run every tool_use block and append ONE user message with a list of results:
        {"type": "tool_result", "tool_use_id": <id>, "content": <text>, "is_error": <bool>}
        An unknown tool or a tool that raises becomes a result with is_error True. The loop never crashes.
+       Cut any result longer than MAX_RESULT_CHARS and add a short note that it was cut, so the model knows.
     5. Stop after max_turns model calls with answer None.
     """
     raise NotImplementedError("TODO: write the agent loop")

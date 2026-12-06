@@ -57,7 +57,9 @@ An exercise is a folder in `exercises/<level folder>/<short-name>/` with three t
    and the command to check it.
 2. The starter files the reader completes (a prompt, JSON or a Python file with `TODO`).
 3. `check.py` with `check(folder)` that returns a list of `(passed, message)`. Write each message as the next step
-   to take, not as an error code. Standard library only, no network, no API key.
+   to take, not as an error code. Standard library only, no network, no API key. Run each test of Python code
+   through `common.attempt`, which gives it a time limit and turns crashes into messages. Before you send it, try
+   to cheat your own checker: padded text, hard coded answers, a constant that changes the limit.
 
 The reference solution goes in `exercises/solutions/<level folder>/<short-name>/`, and the level lesson links the
 exercise. `python scripts/test_exercises.py` proves the solution passes and the empty starter fails.

@@ -16,9 +16,10 @@ the definition the model reads.
 Fill in [`tool.json`](tool.json) in the Anthropic tool format (`name`, `description`, `input_schema`):
 
 1. Name it `list_files`.
-2. Write a description of 20 words or more: what it returns, when to use it and its limits.
-3. Give it a required `path` (string) and an integer that limits the output, such as `max_results`.
-4. Give every property a type and a description.
+2. Write a description of 20 words or more: what files it returns, when to use it and its limits.
+3. Give it a `path` (string) as the only required input, and an optional integer that limits the output, such as
+   `max_results`.
+4. Give every property a type and a description of a few words.
 
 ## Check it
 

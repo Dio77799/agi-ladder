@@ -54,8 +54,22 @@ def check(folder: Path) -> list[tuple[bool, str]]:
         policy = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         return [(False, f"policy.json is not valid JSON: line {exc.lineno}, {exc.msg}")]
-    actions = policy.get("actions", {}) if isinstance(policy, dict) else {}
+    if not isinstance(policy, dict):
+        return [(False, "policy.json must be one JSON object with `author_can_approve_own_work` and `actions`")]
+    actions = policy.get("actions", {})
+    if not isinstance(actions, dict):
+        return [(False, f"`actions` must be an object that maps each action to a gate, such as "
+                        f"{{\"read_files\": \"agent\"}}; got a {type(actions).__name__}")]
     results = []
+
+    extra_keys = sorted(set(policy) - {"author_can_approve_own_work", "actions"})
+    unknown = sorted(set(actions) - set(RULES))
+    ok = not extra_keys and not unknown
+    results.append((ok, "only the ten listed actions and the two keys" if ok else
+                    "remove what the exercise does not list"
+                    + (f"; keys: {', '.join(extra_keys)}" if extra_keys else "")
+                    + (f"; actions: {', '.join(unknown)} (a new action needs its own reasoned gate, not a free pass)"
+                       if unknown else "")))
 
     bad = sorted(k for k in RULES if actions.get(k) not in GATES)
     results.append((not bad, "every action has a gate: agent, reviewer, human or owner" if not bad

@@ -32,6 +32,7 @@ python scripts/check_exercise.py 2-reasoners/calibration-tally
 ```
 
 The checker runs your functions on the data file and on tables from the lesson, including one where the labels are
-decoration. Then try it on your own questions: ask a model 20 things you can check and feed the answers to `tally`.
+decoration, one where medium is worse than low, and one where counting correct answers instead of accuracy gives
+the wrong verdict. Then try it on your own questions: ask a model 20 things you can check and feed the answers to `tally`.
 
 Stuck? Compare with the [reference solution](../../solutions/2-reasoners/calibration-tally/tally.py) after you try.

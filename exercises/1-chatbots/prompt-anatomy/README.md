@@ -34,11 +34,15 @@ python scripts/check_exercise.py 1-chatbots/prompt-anatomy
 The checker reads your prompt, not a model's answer, so it works offline. It looks for:
 
 1. All five parts: `## Role`, `## Context`, `## Task`, `## Format`, `## Example`, with no `TODO` left.
-2. A role that starts with "You are".
-3. Context of at least 20 words: who reads it and what they already know.
-4. A task and a format without vague words such as "something", "good", "nice", "short" or "better".
-5. A format with a number you can check (words, bullets, lines).
-6. At least one example wrapped in `<example>` tags.
+2. A role that starts with "You are" and names the expert.
+3. Context of at least 20 words, 12 of them different: who reads it and what they already know.
+4. A task in a full sentence, and a task and format without vague words such as "something", "good", "nice" or
+   "better". "Short" is fine inside a measure, as in "three short paragraphs".
+5. A format with a number and its unit, such as "120 words" or "three bullets".
+6. At least one real example, five words or more, wrapped in `<example>` tags.
 7. More instructions that say what to do than "do not" instructions.
+
+These are checks of form: they catch an empty, vague or padded prompt. Whether the prompt works is for you to test
+with a model, as lesson 1.5 shows.
 
 Stuck? Compare with the [reference solution](../../solutions/1-chatbots/prompt-anatomy/prompt.md) after you try.
