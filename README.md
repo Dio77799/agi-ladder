@@ -60,7 +60,7 @@ agi-ladder/
 ## Contributing
 
 Everyone is welcome, with one rule: **open an issue first and wait for the `approved` label** before you send a pull
-request. It keeps the quality high and saves your time. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
+request. It keeps the quality high and saves your time. New here? The [open exercise issues](https://github.com/Dio77799/agi-ladder/issues/11) are a good place to start. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
 [GOVERNANCE.md](GOVERNANCE.md).
 
 Run the checks locally:
@@ -75,6 +75,12 @@ python scripts/check_links.py   # every link still works
 
 - [@Dio77799](https://github.com/Dio77799) (lead)
 - [@joshuakaiser](https://github.com/joshuakaiser)
+
+## Contributors
+
+Thank you to everyone who has helped build AGI Ladder. When your pull request is merged, a maintainer adds you here.
+
+- [@KripakaraMN15](https://github.com/KripakaraMN15): light theme with system preference detection (#6)
 
 ## License
 
