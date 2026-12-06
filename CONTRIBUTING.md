@@ -70,6 +70,13 @@ you disagree. A maintainer does the final review.
 You can use AI tools to help you write. You are responsible for every line: check facts, run the prompts and test
 the skills yourself before you send them. The pull request template asks you to confirm this.
 
+Pull requests made with AI help get the same review as any other, and it is strict: a maintainer runs every check,
+reads the whole diff and tries the exercise or prompt. What happens next:
+
+1. **It works and fits the issue:** we merge it, with you credited.
+2. **A small gap after merge:** we fix it ourselves or open a follow up issue, so you or the next person can take it.
+3. **It does not run, invents a source or ignores the issue:** we close it with a short note on what to change.
+
 ## Code of conduct
 
 Be kind. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
