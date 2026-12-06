@@ -473,6 +473,56 @@ window.LADDER = {
    "url": "https://github.com/Dio77799/agi-ladder/tree/main/skills/team-orchestrator"
   }
  ],
+ "exercises": [
+  {
+   "id": "1-chatbots/prompt-anatomy",
+   "title": "Rebuild a vague prompt",
+   "level": 1,
+   "lesson": "1.1",
+   "summary": "Turn \"Write something about our new app\" into a prompt with role, context, task, format and an example.",
+   "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/1-chatbots/prompt-anatomy"
+  },
+  {
+   "id": "2-reasoners/calibration-tally",
+   "title": "Count before you trust a confidence label",
+   "level": 2,
+   "lesson": "2.7",
+   "summary": "Write the tally from lesson 2.7 in Python and decide whether a model's confidence labels mean anything.",
+   "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/2-reasoners/calibration-tally"
+  },
+  {
+   "id": "3-agents/tool-definition",
+   "title": "Describe a tool the model can use well",
+   "level": 3,
+   "lesson": "3.1",
+   "summary": "Write the JSON definition of a list_files tool and check its name, description, schema and limits.",
+   "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/3-agents/tool-definition"
+  },
+  {
+   "id": "3-agents/agent-loop",
+   "title": "Write the agent loop",
+   "level": 3,
+   "lesson": "3.1",
+   "summary": "Write the tool use loop from lesson 3.1 and test it against a scripted model, offline and without an API key.",
+   "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/3-agents/agent-loop"
+  },
+  {
+   "id": "4-innovators/build-the-evaluator",
+   "title": "Build an evaluator that cannot be cheated",
+   "level": 4,
+   "lesson": "4.2",
+   "summary": "Make a scoring script strong enough to catch a function that memorized the examples, three bugs and a crash.",
+   "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/4-innovators/build-the-evaluator"
+  },
+  {
+   "id": "5-organizations/approval-table",
+   "title": "Write who approves what",
+   "level": 5,
+   "lesson": "5.9",
+   "summary": "Fill an approval table for an agent team and replay a day of requests to see which ones it blocks.",
+   "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/5-organizations/approval-table"
+  }
+ ],
  "awesome": [
   {
    "section": "Official skill collections",

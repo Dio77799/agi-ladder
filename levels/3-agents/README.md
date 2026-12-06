@@ -335,6 +335,12 @@ Source: [Anthropic: demystifying evals for AI agents](https://www.anthropic.com/
 6. **Tiny eval.** Write 5 tasks for your agent with an automatic end state check, and run each 3 times.
    *Check:* a table like the one in lesson 3.8, before and after one change.
 
+**Exercises that check themselves.** Complete the file, then run the command. They work offline, with no API
+key and only the Python standard library ([how they work](../../exercises/)).
+
+- [Describe a tool the model can use well](../../exercises/3-agents/tool-definition/): `python scripts/check_exercise.py 3-agents/tool-definition`
+- [Write the agent loop](../../exercises/3-agents/agent-loop/): `python scripts/check_exercise.py 3-agents/agent-loop`
+
 ## Grab and go
 
 - Prompt: [Write a tool description](../../prompts/3-write-a-tool-description.md)

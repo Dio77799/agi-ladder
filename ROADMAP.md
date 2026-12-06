@@ -21,7 +21,7 @@ Where AGI Ladder is going. Pick anything here, open a proposal and say you want 
 
 ## v0.3 · Practice
 
-- [ ] Exercises that check themselves (small scripts or test cases)
+- [x] Exercises that check themselves (small scripts or test cases): six exercises, one or more per level, in [exercises/](exercises/)
 - [ ] A level badge people can add to their GitHub profile after the final project
 - [ ] "Built with AGI Ladder" gallery in Discussions
 

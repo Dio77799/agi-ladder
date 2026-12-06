@@ -110,6 +110,17 @@
   // The ladder as a map of nodes
   const count = (list, n) => list.filter(x => x.level === n).length;
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const EXERCISES = D.exercises || [];
+  const exercisesFor = n => {
+    const list = EXERCISES.filter(e => e.level === n);
+    return list.length ? `
+          <div class="exercises">
+            <p class="ex-head">Exercises that check themselves <span>offline, no API key</span></p>
+            <ul>${list.map(e => `
+              <li><a href="${esc(e.url)}">${esc(e.title)}</a><code>python scripts/check_exercise.py ${esc(e.id)}</code></li>`).join("")}
+            </ul>
+          </div>` : "";
+  };
   const map = $("#ladder-list");
   map.innerHTML = D.levels.map(l => `
     <li class="lvl" data-level="${l.number}" id="level-${l.number}" style="--c:${color(l.number)};--ink:${ink(l.number)}">
@@ -133,6 +144,7 @@
               <a class="read" href="${esc(LESSON_BY_ID.get(x.id).url)}" aria-label="Read ${esc(x.id)} ${esc(x.title)} on GitHub">Read</a>
             </li>`).join("")}
           </ol>
+          ${exercisesFor(l.number)}
           <div class="row">
             <a class="btn small primary" href="${esc(l.url)}">Open the lessons</a>
             <button class="btn small" type="button" data-filter="${l.number}">${plural(count(D.prompts, l.number), "prompt")} · ${plural(count(D.skills, l.number), "skill")}</button>
@@ -513,6 +525,7 @@
     ...LESSONS.map(x => ({ group: "Lessons", title: `${x.id} ${x.title}`, hint: `Level ${x.level} ${NAMES[x.level]}`, level: x.level, key: `${x.id} ${x.title} ${NAMES[x.level]}`, run: () => goToLesson(x.id) })),
     ...D.levels.map(l => ({ group: "Levels", title: `Level ${l.number} ${l.name}`, hint: l.tagline, level: l.number, key: `level ${l.number} ${l.name} ${l.tagline}`, run: () => goToLevel(l.number) })),
     ...D.prompts.map(p => ({ group: "Prompts", title: p.title, hint: "Enter copies the prompt", level: p.level, key: `${p.title} ${p.summary} ${p.tags.join(" ")}`, run: () => copyText(p.prompt).then(() => toast(`Copied "${p.title}". Paste it into your AI tool.`)) })),
+    ...EXERCISES.map(e => ({ group: "Exercises", title: e.title, hint: "Enter copies the check command", level: e.level, key: `${e.title} ${e.summary} exercise check`, run: () => copyText(`python scripts/check_exercise.py ${e.id}`).then(() => toast(`Copied the check command for "${e.title}".`)) })),
     ...D.skills.map(s => ({ group: "Skills", title: s.name, hint: "Enter copies SKILL.md", level: s.level, key: `${s.name} ${s.description}`, run: () => copyText(s.content).then(() => toast(`Copied ${s.name}. Save it as SKILL.md.`)) })),
     ...D.awesome.flatMap(sec => sec.items.map(i => ({ group: "Resources", title: i.name, hint: sec.section, key: `${i.name} ${i.why} ${sec.section}`, run: () => { location.href = i.url; } }))),
   ].map(e => ({ ...e, hay: e.key.toLowerCase() }));
@@ -538,7 +551,7 @@
     }).filter(Boolean).sort((a, b) => b.score - a.score);
     const out = [];
     const per = {};
-    const order = ["Lessons", "Levels", "Prompts", "Skills", "Resources", "Actions"];
+    const order = ["Lessons", "Levels", "Exercises", "Prompts", "Skills", "Resources", "Actions"];
     scored.forEach(({ e }) => { (per[e.group] = per[e.group] || []).length < GROUP_LIMIT && per[e.group].push(e); });
     order.forEach(g => out.push(...(per[g] || [])));
     return out;

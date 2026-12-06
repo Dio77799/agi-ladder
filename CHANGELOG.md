@@ -2,6 +2,21 @@
 
 All notable changes to AGI Ladder.
 
+## Unreleased
+
+### Added
+- Exercises that check themselves, at least one per level, in [`exercises/`](exercises/). Complete a file and run
+  `python scripts/check_exercise.py <exercise>`. They run offline, need no API key and use only the Python standard
+  library.
+  - Level 1: rebuild a vague prompt with role, context, task, format and an example.
+  - Level 2: count claims per confidence label and decide whether the labels are calibrated.
+  - Level 3: describe a `list_files` tool in JSON, and write the agent loop against a scripted model.
+  - Level 4: build an evaluator that catches a function that memorized the examples, three bugs and a crash.
+  - Level 5: write who approves what and replay a day of agent requests against it.
+- Reference solutions in `exercises/solutions/` and `scripts/test_exercises.py`, which proves each solution passes
+  and each empty starter fails. CI runs both.
+- The visual guide lists the exercises inside each level and in the command palette.
+
 ## v0.2.0 · Deeper and agentic (4 Dec 2026)
 
 ### Added

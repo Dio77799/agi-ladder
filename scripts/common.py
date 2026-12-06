@@ -1,6 +1,7 @@
 """Shared helpers: read the repo content (levels, prompts, skills, awesome) into plain Python data."""
 from __future__ import annotations
 
+import importlib.util
 import re
 from pathlib import Path
 
@@ -152,6 +153,59 @@ def awesome() -> list[dict]:
         if item and current is not None:
             current["items"].append({"name": item.group(1), "url": item.group(2), "why": item.group(3)})
     return [s for s in out if s["items"]]
+
+
+def exercises() -> list[dict]:
+    """Self checking exercises: `exercises/<level folder>/<name>/` with a README.md, a check.py and starter files.
+
+    Front matter: `title`, `lesson`, `summary` and `order` (position inside the level).
+    The reference solution lives in `exercises/solutions/<level folder>/<name>/`.
+    """
+    out = []
+    base = ROOT / "exercises"
+    if not base.is_dir():
+        return out
+    for readme in sorted(base.glob("[1-9]-*/*/README.md")):
+        folder = readme.parent
+        meta, body = split_front_matter(read(readme))
+        level = int(folder.parent.name.split("-", 1)[0])
+        ex_id = f"{folder.parent.name}/{folder.name}"
+        out.append({
+            "id": ex_id,
+            "title": meta.get("title", ""),
+            "level": level,
+            "lesson": meta.get("lesson", ""),
+            "summary": meta.get("summary", ""),
+            "url": TREE + f"exercises/{ex_id}",
+            "_meta": meta,
+            "_body": body,
+            "_folder": folder,
+            "_solution": base / "solutions" / ex_id,
+            "_order": int(meta["order"]) if str(meta.get("order", "")).isdigit() else 99,
+        })
+    return sorted(out, key=lambda e: (e["level"], e["_order"], e["id"]))
+
+
+def load_module(path: Path, name: str = "exercise"):
+    """Import a Python file by path without caching it, so a starter and a solution can load side by side."""
+    spec = importlib.util.spec_from_file_location(f"{name}_{abs(hash(str(path)))}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def attempt(results: list, message: str, test) -> None:
+    """Run one exercise test. `test()` returns None when it passes, or a hint when it fails.
+
+    Unwritten code (NotImplementedError) and crashes become a failed check with a clear hint, never a traceback.
+    """
+    try:
+        hint = test()
+    except NotImplementedError:
+        hint = "not written yet (the function still raises NotImplementedError)"
+    except Exception as exc:
+        hint = f"crashed with {type(exc).__name__}: {exc}"
+    results.append((hint is None, message if hint is None else f"{message}: {hint}"))
 
 
 def public(items: list[dict]) -> list[dict]:

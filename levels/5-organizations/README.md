@@ -295,6 +295,11 @@ How do we know how far up the ladder we are? Three serious attempts to measure i
 6. **Approval table.** Write the table from lesson 5.9 for your team, then set the tool permissions to match.
    *Check:* try one action the table forbids and show that it is blocked.
 
+**Exercises that check themselves.** Complete the file, then run the command. They work offline, with no API
+key and only the Python standard library ([how they work](../../exercises/)).
+
+- [Write who approves what](../../exercises/5-organizations/approval-table/): `python scripts/check_exercise.py 5-organizations/approval-table`
+
 ## Grab and go
 
 - Prompt: [Design my agent team](../../prompts/5-design-my-agent-team.md)

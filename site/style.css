@@ -298,6 +298,12 @@ kbd {
 .lesson.done { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); box-shadow: 0 0 18px -8px var(--c); }
 .lesson.done label { color: var(--muted); }
 .here-tag { display: none; }
+.exercises { margin: 0 0 1rem; padding: .7rem .85rem; border: 1px dashed var(--line); border-radius: 12px; }
+.ex-head { margin: 0 0 .4rem; font-size: .9rem; font-weight: 600; }
+.ex-head span { font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: .4rem; }
+.exercises ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.exercises li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; font-size: .92rem; }
+.exercises code { font-family: var(--mono); font-size: .76rem; color: var(--muted); overflow-wrap: anywhere; }
 .lesson.here { border-color: var(--c); border-style: dashed; }
 .lesson.here .here-tag {
   display: inline-flex; align-items: center; gap: .35rem; position: absolute; top: -.7rem; left: .7rem;
