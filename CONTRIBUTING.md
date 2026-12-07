@@ -4,8 +4,13 @@ Thanks for helping people climb the ladder. Please read this once; it is short.
 
 ## The one rule
 
-**Open an issue first and wait for the `approved` label.** Pull requests without an approved issue fail the
-approval check and a maintainer closes them. Typos and broken links are the exception: send those directly.
+**Link your pull request to an issue that is open for work.** Any issue labeled `good first issue` or
+`help wanted` is ready: comment that you are taking it and start, no need to wait. For a new idea, open an
+issue first and a maintainer labels it `approved`. Add `Closes #<number>` to the pull request so the
+approval check can find it. Typos and broken links are the exception: send those directly.
+
+First time contributing to open source? That is welcome here. Ask anything in the issue, no question is too
+small, and a maintainer will help you get the pull request over the line.
 
 ## What we want
 

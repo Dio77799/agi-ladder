@@ -1,14 +1,15 @@
 name: Approval gate
 
-# Checks that a pull request from outside the maintainer team closes an issue with the "approved" label.
-# pull_request_target is used only to read and comment through the API: no code from the pull request is checked out.
+# Checks that a pull request from outside the maintainer team closes an issue that is open for work:
+# labeled "approved", "good first issue" or "help wanted". It only reads through the API and never
+# checks out the pull request, so it runs on pull_request with a read only token.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize, labeled]
 
 permissions:
   issues: read
-  pull-requests: write
+  pull-requests: read
 
 jobs:
   gate:
@@ -27,25 +28,19 @@ jobs:
               core.info("Marked trivial by a maintainer, gate skipped.");
               return;
             }
+            const open = ["approved", "good first issue", "help wanted"];
             const body = (pr.body || "").replace(/<!--[\s\S]*?-->/g, "");
             const refs = [...body.matchAll(/(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)/gi)].map(m => Number(m[1]));
             for (const number of refs) {
               const { data: issue } = await github.rest.issues.get({ ...context.repo, issue_number: number });
-              if (!issue.pull_request && issue.state === "open" && issue.labels.some(l => (l.name || l) === "approved")) {
-                core.info(`Issue #${number} is approved.`);
+              if (!issue.pull_request && issue.state === "open" &&
+                  issue.labels.some(l => open.includes((l.name || l).toLowerCase()))) {
+                core.info(`Issue #${number} is open for contributions.`);
                 return;
               }
             }
-            const marker = "<!-- approval-gate -->";
-            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: pr.number });
-            if (!comments.some(c => (c.body || "").includes(marker))) {
-              await github.rest.issues.createComment({
-                ...context.repo,
-                issue_number: pr.number,
-                body: marker + "\nThanks for the pull request! This repo asks for an approved issue first " +
-                      "(see CONTRIBUTING.md). Please open an issue, wait for the `approved` label and add " +
-                      "`Closes #<number>` to this description. Typo and broken link fixes are welcome directly: " +
-                      "a maintainer will mark them `trivial`."
-              });
-            }
-            core.setFailed("No linked issue with the approved label.");
+            core.setFailed(
+              "Thanks for the pull request! Please link an issue that is open for work: add `Closes #<number>` " +
+              "to the description. Issues labeled `good first issue`, `help wanted` or `approved` all count. " +
+              "For a new idea, open an issue first and a maintainer will label it. Typo and broken link " +
+              "fixes are welcome directly: a maintainer will mark them `trivial`. See CONTRIBUTING.md.");

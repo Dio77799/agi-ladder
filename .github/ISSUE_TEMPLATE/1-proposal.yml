@@ -35,5 +35,5 @@ body:
       options:
         - label: I searched the repo and this is not already covered.
           required: true
-        - label: I will wait for the approved label before opening a pull request.
+        - label: I will wait for a maintainer to label this issue before opening a pull request.
           required: true

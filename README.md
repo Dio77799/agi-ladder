@@ -62,8 +62,11 @@ agi-ladder/
 
 ## Contributing
 
-Everyone is welcome, with one rule: **open an issue first and wait for the `approved` label** before you send a pull
-request. It keeps the quality high and saves your time. New here? The [open exercise issues](https://github.com/Dio77799/agi-ladder/issues/11) are a good place to start. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
+Everyone is welcome, first timers too. Pick an issue labeled
+[`good first issue`](https://github.com/Dio77799/agi-ladder/labels/good%20first%20issue) or `help wanted`, say you
+are taking it and start. The [open exercise issues](https://github.com/Dio77799/agi-ladder/issues/11) are a good
+place to begin. For a new idea, open an issue first so nobody spends time on something that will not fit. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) and
 [GOVERNANCE.md](GOVERNANCE.md).
 
 Run the checks locally:
