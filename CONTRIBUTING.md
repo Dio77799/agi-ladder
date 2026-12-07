@@ -12,6 +12,7 @@ approval check and a maintainer closes them. Typos and broken links are the exce
 - **A lesson** in a level: practical, with an exercise and official sources.
 - **A prompt** for `prompts/`: tested, with an example output.
 - **A skill** for `skills/`: in the [Agent Skills](https://agentskills.io) format, tested in at least one tool.
+- **An exercise** for `exercises/`: a small file to complete and a script that checks it, offline.
 - **A link** for `awesome/`: official, maintained, useful. One line saying why it belongs.
 
 ## File formats
@@ -48,15 +49,31 @@ metadata:
 Instructions for the model.
 ```
 
+### Exercises
+
+An exercise is a folder in `exercises/<level folder>/<short-name>/` with three things:
+
+1. `README.md` with front matter (`title`, `order` inside the level, `lesson`, `summary`), the situation, the task
+   and the command to check it.
+2. The starter files the reader completes (a prompt, JSON or a Python file with `TODO`).
+3. `check.py` with `check(folder)` that returns a list of `(passed, message)`. Write each message as the next step
+   to take, not as an error code. Standard library only, no network, no API key. Run each test of Python code
+   through `common.attempt`, which gives it a time limit and turns crashes into messages. Before you send it, try
+   to cheat your own checker: padded text, hard coded answers, a constant that changes the limit.
+
+The reference solution goes in `exercises/solutions/<level folder>/<short-name>/`, and the level lesson links the
+exercise. `python scripts/test_exercises.py` proves the solution passes and the empty starter fails.
+
 ## Before you open the pull request
 
 ```bash
 python scripts/validate.py
 python scripts/build.py
+python scripts/test_exercises.py
 python scripts/check_links.py
 ```
 
-All three must pass. CodeRabbit will review your pull request automatically; reply to its comments or explain why
+All four must pass. CodeRabbit will review your pull request automatically; reply to its comments or explain why
 you disagree. A maintainer does the final review.
 
 ## Writing style

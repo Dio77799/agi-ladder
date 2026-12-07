@@ -247,6 +247,11 @@ Source: [Anthropic: chain complex prompts](https://docs.claude.com/en/docs/build
 5. **Calibration tally.** Ask 20 questions you can check (dates, capitals, units), each with a confidence label.
    *Check:* fill the table from lesson 2.7. Is "high" right more often than "low"?
 
+**Exercises that check themselves.** Complete the file, then run the command. They work offline, with no API
+key and only the Python standard library ([how they work](../../exercises/)).
+
+- [Count before you trust a confidence label](../../exercises/2-reasoners/calibration-tally/): `python scripts/check_exercise.py 2-reasoners/calibration-tally`
+
 ## Grab and go
 
 - Prompt: [Think, then answer](../../prompts/2-think-then-answer.md)

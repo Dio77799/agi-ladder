@@ -1,0 +1,18 @@
+{
+  "name": "list_files",
+  "description": "List the files inside a folder of the current project, one relative path per line. Use it to find a file when you do not know its exact name. It returns at most max_results paths and says when the list was cut.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Folder to list, relative to the project root, for example \"docs\" or \".\" for the root."
+      },
+      "max_results": {
+        "type": "integer",
+        "description": "Maximum number of paths to return. Defaults to 200."
+      }
+    },
+    "required": ["path"]
+  }
+}

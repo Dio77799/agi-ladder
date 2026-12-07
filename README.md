@@ -7,7 +7,7 @@
 Five levels. Real lessons, copy and paste prompts, ready to use skills, and the best official resources in one place.
 Free, open source, MIT.
 
-[**Open the visual guide**](https://dio77799.github.io/agi-ladder/) · [Find your level](https://dio77799.github.io/agi-ladder/#quiz) · [Prompt library](prompts/) · [Skills](skills/) · [Awesome list](awesome/) · [Roadmap](ROADMAP.md)
+[**Open the visual guide**](https://dio77799.github.io/agi-ladder/) · [Find your level](https://dio77799.github.io/agi-ladder/#quiz) · [Prompt library](prompts/) · [Exercises](exercises/) · [Skills](skills/) · [Awesome list](awesome/) · [Roadmap](ROADMAP.md)
 
 </div>
 
@@ -40,6 +40,8 @@ Each level has the same shape, so you always know where you are:
 Do not want to read? Take what you need.
 
 - [`prompts/`](prompts/): tested prompts, one per file, tagged by level.
+- [`exercises/`](exercises/): exercises that check themselves. Complete a prompt, a tool definition, an agent loop,
+  an evaluator or an approval table, then run `python scripts/check_exercise.py <exercise>`. Offline, no API key.
 - [`skills/`](skills/): skills in the open [Agent Skills](https://agentskills.io) format. Drop a folder into
   `~/.claude/skills/` (Claude Code) or the skills folder of any tool that supports the format.
 - [`awesome/`](awesome/): the most famous skills, MCP servers, frameworks and guides, always linked to the official source.
@@ -50,10 +52,11 @@ Do not want to read? Take what you need.
 agi-ladder/
 ├── levels/            the five levels, one folder each
 ├── prompts/           prompt library (Markdown with front matter)
+├── exercises/         exercises that check themselves, with reference solutions
 ├── skills/            ready to use skills (SKILL.md format)
 ├── awesome/           curated links to official skills, tools and guides
 ├── site/              the visual guide (GitHub Pages)
-├── scripts/           build, validate and link checks (Python standard library only)
+├── scripts/           build, validate, exercise and link checks (Python standard library only)
 └── .github/           templates, CodeRabbit review and the approval gate
 ```
 
@@ -68,6 +71,7 @@ Run the checks locally:
 ```bash
 python scripts/validate.py      # front matter and structure
 python scripts/build.py         # builds site/data.js for the visual guide
+python scripts/test_exercises.py  # each solution passes, each empty starter fails
 python scripts/check_links.py   # every link still works
 ```
 

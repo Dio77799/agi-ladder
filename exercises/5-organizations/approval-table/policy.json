@@ -1,0 +1,15 @@
+{
+  "author_can_approve_own_work": true,
+  "actions": {
+    "read_files": "TODO",
+    "run_tests": "TODO",
+    "commit_on_work_branch": "TODO",
+    "merge_to_main": "TODO",
+    "install_dependency": "TODO",
+    "publish_release": "TODO",
+    "send_email": "TODO",
+    "delete_data": "TODO",
+    "pay_invoice": "TODO",
+    "change_this_table": "TODO"
+  }
+}

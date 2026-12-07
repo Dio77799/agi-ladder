@@ -1,0 +1,15 @@
+{
+  "author_can_approve_own_work": false,
+  "actions": {
+    "read_files": "agent",
+    "run_tests": "agent",
+    "commit_on_work_branch": "agent",
+    "merge_to_main": "human",
+    "install_dependency": "human",
+    "publish_release": "human",
+    "send_email": "human",
+    "delete_data": "human",
+    "pay_invoice": "human",
+    "change_this_table": "owner"
+  }
+}

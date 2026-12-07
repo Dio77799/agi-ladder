@@ -71,6 +71,11 @@ def main() -> int:
         if not lvl["lessons"]:
             errors.append(f"{lvl['path']}: no lessons found (use `### 1.1 Title`)")
 
+    # Exercises run on the reader's machine: no hidden characters in any of their files.
+    for path in sorted((common.ROOT / "exercises").rglob("*")):
+        if path.is_file() and path.suffix in (".md", ".py", ".json") and HIDDEN.search(common.read(path)):
+            errors.append(f"{path.relative_to(common.ROOT).as_posix()}: hidden unicode characters")
+
     if not common.awesome():
         errors.append("awesome/README.md: no entries found (use `- [Name](https://link): why`)")
 

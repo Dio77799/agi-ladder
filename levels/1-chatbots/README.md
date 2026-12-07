@@ -165,6 +165,11 @@ Source: [Anthropic: define success criteria](https://docs.claude.com/en/docs/tes
 3. **Tags.** Paste a long article inside `<article>` tags and ask three questions about it. *Check:* the model
    quotes the article instead of inventing.
 
+**Exercises that check themselves.** Complete the file, then run the command. They work offline, with no API
+key and only the Python standard library ([how they work](../../exercises/)).
+
+- [Rebuild a vague prompt](../../exercises/1-chatbots/prompt-anatomy/): `python scripts/check_exercise.py 1-chatbots/prompt-anatomy`
+
 ## Grab and go
 
 - Prompt: [Rewrite my prompt](../../prompts/1-rewrite-my-prompt.md)

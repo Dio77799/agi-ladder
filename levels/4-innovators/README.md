@@ -279,6 +279,11 @@ Source: [google/elephant-goldfish-model](https://github.com/google/elephant-gold
    the code and ask for every claim the code contradicts, with file and line. *Check:* verify three findings by
    hand and write, for each, "fix the doc" or "fix the code" with one line of reason.
 
+**Exercises that check themselves.** Complete the file, then run the command. They work offline, with no API
+key and only the Python standard library ([how they work](../../exercises/)).
+
+- [Build an evaluator that cannot be cheated](../../exercises/4-innovators/build-the-evaluator/): `python scripts/check_exercise.py 4-innovators/build-the-evaluator`
+
 ## Grab and go
 
 - Prompt: [Idea storm with constraints](../../prompts/4-idea-storm-with-constraints.md)

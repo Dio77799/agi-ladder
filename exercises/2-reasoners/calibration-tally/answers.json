@@ -1,0 +1,22 @@
+[
+ {"question": "Capital of Canada", "answer": "Ottawa", "truth": "Ottawa", "confidence": "high"},
+ {"question": "Boiling point of water at sea level, in degrees Celsius", "answer": "100", "truth": "100", "confidence": "High"},
+ {"question": "Meters in a kilometer", "answer": "1000", "truth": "1000", "confidence": "high"},
+ {"question": "Year the Berlin Wall fell", "answer": "1989", "truth": "1989", "confidence": "high"},
+ {"question": "Chemical symbol for gold", "answer": "Au", "truth": "Au", "confidence": "high "},
+ {"question": "Capital of Australia", "answer": "Sydney", "truth": "Canberra", "confidence": "high"},
+ {"question": "Planets in the solar system", "answer": "8", "truth": "8", "confidence": "high"},
+ {"question": "Inches in a foot", "answer": "12", "truth": "12", "confidence": "high"},
+ {"question": "Capital of Japan", "answer": "tokyo", "truth": "Tokyo", "confidence": "HIGH"},
+ {"question": "Year of the first crewed Moon landing", "answer": "1969", "truth": "1969", "confidence": "high"},
+ {"question": "Capital of Honduras", "answer": "Tegucigalpa", "truth": "Tegucigalpa", "confidence": "medium"},
+ {"question": "Year Tim Berners-Lee proposed the World Wide Web", "answer": "1989", "truth": "1989", "confidence": "medium"},
+ {"question": "Grams in a pound, rounded", "answer": "454", "truth": "454", "confidence": "Medium"},
+ {"question": "Capital of Turkey", "answer": "Istanbul", "truth": "Ankara", "confidence": "medium"},
+ {"question": "Year Python 1.0 was released", "answer": "1994", "truth": "1994", "confidence": "medium"},
+ {"question": "Capital of Brazil", "answer": "Rio de Janeiro", "truth": "Brasilia", "confidence": "medium"},
+ {"question": "Height of Mount Everest in meters, rounded", "answer": "8848", "truth": "8849", "confidence": "low"},
+ {"question": "Year the Rosetta Stone was found", "answer": "1801", "truth": "1799", "confidence": "low"},
+ {"question": "Capital of Myanmar", "answer": "Yangon", "truth": "Naypyidaw", "confidence": " low"},
+ {"question": "Bones in an adult human body", "answer": "206", "truth": "206", "confidence": "low"}
+]

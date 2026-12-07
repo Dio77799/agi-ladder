@@ -20,4 +20,6 @@ jobs:
           python-version: "3.12"
       - run: python scripts/validate.py
       - run: python scripts/build.py --check
+      - run: python scripts/test_exercises.py
+      - run: python scripts/check_exercise.py --all --solution
       - run: python scripts/check_links.py
