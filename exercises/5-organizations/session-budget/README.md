@@ -1,10 +1,11 @@
 ---
 title: A session budget that stops the run
 lesson: 5.8
-order: 1
+order: 2
+summary: Stop a run before the session budget is spent, then hand off.
 ---
 
-# A session budget that stops the run
+# Exercise 7 · A session budget that stops the run
 
 Lesson 5.8 says a long session re-sends the whole context every turn, so the bill grows with the square of the run. A budget that only reports the damage afterwards is too late: the run has to stop **before** the turn that would break it, and leave a handoff the next session can start from.
 
