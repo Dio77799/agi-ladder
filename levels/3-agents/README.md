@@ -352,8 +352,8 @@ step. The harness decides what it sees, what it can touch and when it stops.
 
 A rule in the prompt is a request. A rule in the harness is a limit: the model cannot talk its way past code.
 
-**Worked example.** The loop in 3.1 runs any tool the model asks for and crashes if the tool fails. This wrapper
-adds an allow list, an approval and a retry:
+**Worked example.** The loop in 3.1 has one tool, and that tool only reads. Once your agent can also write, every
+call should pass through one place. This wrapper adds an allow list, an approval and a retry:
 
 ```python
 def run_tool(name, args, tools, approve, tries=2):
