@@ -165,7 +165,7 @@ chat. A team that is not measured is a team you cannot afford, or cannot fix.
 roles that do not earn their cost. Short sessions with written handoffs beat one giant conversation.
 
 A **trace** is the story of one run, and each step in it is a **span** with a start, an end and a parent
-([OpenTelemetry: traces](https://opentelemetry.io/docs/concepts/signals/traces/)). Save the model, the tokens and the
+(except the first) ([OpenTelemetry: traces](https://opentelemetry.io/docs/concepts/signals/traces/)). Save the model, the tokens and the
 result of each span, and leave secrets and personal data out. A trace shows where the time went (illustrative
 numbers):
 

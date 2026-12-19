@@ -265,7 +265,7 @@ Before you pick a store, decide what kind of thing you want to remember. The
 
 | Memory | Holds | In a coding agent |
 |---|---|---|
-| Working | what the model sees in this call | the context window (lesson 3.6) |
+| Working | the state of the current task | the plan and recent results; part of it goes in the context window (lesson 3.6) |
 | Semantic | facts | "this project uses PostgreSQL 16" |
 | Episodic | what happened before | "the last migration failed because of a lock" |
 | Procedural | how to do things | the system prompt, a skill, the agent's own code |
@@ -353,28 +353,32 @@ step. The harness decides what it sees, what it can touch and when it stops.
 A rule in the prompt is a request. A rule in the harness is a limit: the model cannot talk its way past code.
 
 **Worked example.** The loop in 3.1 has one tool, and that tool only reads. Once your agent can also write, every
-call should pass through one place. This wrapper adds an allow list, an approval and a retry:
+call should pass through one place. This wrapper adds an allow list, an approval and a retry. Here each tool returns
+its result and raises an exception when it fails; the wrapper returns the text and the `is_error` flag from 3.1:
 
 ```python
 def run_tool(name, args, tools, approve, tries=2):
-    """tools: {name: (function, writes)}. Always returns text the model can read."""
+    """tools: {name: (function, writes)}. Returns (text for the model, is_error)."""
     if name not in tools:
-        return f"error: there is no tool called {name}. Available: {', '.join(tools)}"
+        return f"error: there is no tool called {name}. Available: {', '.join(tools)}", True
     function, writes = tools[name]
     if writes and not approve(name, args):
-        return "denied: a person said no. Do not try it again; explain what you need."
+        return "denied: a person said no. Do not try it again; explain what you need.", True
     for attempt in range(1 if writes else tries):   # never repeat a write blindly
         try:
-            return str(function(**args))[:4000]
+            return str(function(**args))[:4000], False
         except TimeoutError:
             error = "error: the tool timed out"
+            if writes:
+                error += ", but it may have gone through. Check before you try again."
         except Exception as e:
-            return f"error: {type(e).__name__}: {e}"
-    return error
+            return f"error: {type(e).__name__}: {e}", True
+    return error, True
 ```
 
 Errors go back to the model as text, so it can change its plan. Only reads are retried: if a payment times out, it
-may have gone through.
+may have gone through. Each tool sets its own time limit and raises `TimeoutError`; other libraries use their own
+exception (`subprocess.TimeoutExpired`, for example), so convert it inside the tool.
 
 **Common mistake.** Fixing every failure with one more line in the prompt.
 *How to spot it:* your prompt says "never" about something dangerous, and nothing in the code stops it.
@@ -438,10 +442,13 @@ Source: [Agentic RAG survey, Singh et al., 2025](https://arxiv.org/abs/2501.0913
    call graph (your IDE's "find references" or a code graph server). *Check:* list what each method missed and why.
 6. **Tiny eval.** Write 5 tasks for your agent with an automatic end state check, and run each 3 times.
    *Check:* a table like the one in lesson 3.8, before and after one change.
-7. **Prompt or code.** List every "never" and "always" in your agent's instructions. Move one of them into the
-   harness with `run_tool` from lesson 3.9. *Check:* ask the agent to break that rule; the code stops it.
+7. **Prompt or code.** List every "never" in your agent's instructions. Pick one about an action, such as "never
+   delete files without asking", and move it into the harness with `run_tool` from lesson 3.9. A first `approve` can be
+   `lambda name, args: input(f"{name} {args}? y/n ") == "y"`. *Check:* ask the agent to break that rule; the code
+   stops it.
 8. **Did the chunk arrive?** Write 10 questions about documents you know and note where each answer is. Run one
-   search for each. *Check:* count how many times the right passage was in the results, before you touch the prompt.
+   search for each; plain text search is fine. *Check:* count how many times the right passage was in the
+   results, before you touch the prompt.
 
 **Exercises that check themselves.** Complete the file, then run the command. They work offline, with no API
 key and only the Python standard library ([how they work](../../exercises/)).
