@@ -108,6 +108,14 @@ window.LADDER = {
     {
      "id": "3.8",
      "title": "Evals for agents"
+    },
+    {
+     "id": "3.9",
+     "title": "The harness: everything around the model"
+    },
+    {
+     "id": "3.10",
+     "title": "Classic RAG or agentic RAG"
     }
    ],
    "path": "levels/3-agents/",

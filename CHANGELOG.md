@@ -16,6 +16,9 @@ All notable changes to AGI Ladder.
 - Reference solutions in `exercises/solutions/` and `scripts/test_exercises.py`, which proves each solution passes
   and each empty starter fails. CI runs both.
 - The visual guide lists the exercises inside each level and in the command palette.
+- New lessons in Level 3: the harness (everything around the model) and classic RAG or agentic RAG, each with an
+  exercise.
+- Lesson 3.7 explains the kinds of memory and when to write them. Lesson 5.6 shows how to read a trace.
 
 ## v0.2.0 · Deeper and agentic (4 Dec 2026)
 

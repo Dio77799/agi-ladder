@@ -164,6 +164,19 @@ chat. A team that is not measured is a team you cannot afford, or cannot fix.
 **How.** Measure tokens, time and success rate per role. Trace each run so you can see which role spent what. Kill
 roles that do not earn their cost. Short sessions with written handoffs beat one giant conversation.
 
+A **trace** is the story of one run, and each step in it is a **span** with a start, an end and a parent
+(except the first) ([OpenTelemetry: traces](https://opentelemetry.io/docs/concepts/signals/traces/)). Save the model, the tokens and the
+result of each span, and leave secrets and personal data out. A trace shows where the time went (illustrative
+numbers):
+
+```text
+answer customer question        9.2 s
+├─ planner: model call          1.1 s     900 tokens
+├─ search: tool call            0.3 s     0 results   ← the real problem
+├─ search: tool call            6.0 s     timeout, then retry
+└─ writer: model call           1.8 s   2,400 tokens  answered without sources
+```
+
 **Worked example.** A weekly table:
 
 | Role | Runs | Success | Mean tokens | Notes |

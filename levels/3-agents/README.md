@@ -260,6 +260,20 @@ Simple memory also works: a notes file the agent reads at the start, or the
 [memory tool](https://docs.claude.com/en/docs/agents-and-tools/tool-use/memory-tool) that lets Claude keep files
 across conversations.
 
+Before you pick a store, decide what kind of thing you want to remember. The
+[CoALA paper](https://arxiv.org/abs/2309.02427) borrows the names from cognitive science:
+
+| Memory | Holds | In a coding agent |
+|---|---|---|
+| Working | the state of the current task | the plan and recent results; part of it goes in the context window (lesson 3.6) |
+| Semantic | facts | "this project uses PostgreSQL 16" |
+| Episodic | what happened before | "the last migration failed because of a lock" |
+| Procedural | how to do things | the system prompt, a skill, the agent's own code |
+
+Then decide when it gets written. During the task, the memory is ready at once but the agent does two jobs. After
+the task, in the background, the agent stays focused but the next session can start before the memory is saved
+([LangChain: memory overview](https://docs.langchain.com/oss/python/concepts/memory)).
+
 **Worked example.** [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) is an MCP server that
 indexes a repository into a persistent local knowledge graph. Its README describes tools such as `search_graph`,
 `trace_path` (callers and callees), `detect_changes` (which symbols a diff affects) and `get_code_snippet`. Its
@@ -319,6 +333,100 @@ measuring reliability.
 Source: [Anthropic: demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) ·
 [define success criteria](https://docs.claude.com/en/docs/test-and-evaluate/define-success).
 
+### 3.9 The harness: everything around the model
+
+**Why it matters.** The same model can finish a task in one tool and get lost in another. The difference is the
+**harness**: all the code and configuration that is not the model. LangChain puts it in one line,
+[Agent = Model + Harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness). The model proposes the next
+step. The harness decides what it sees, what it can touch and when it stops.
+
+**How.** Go through five parts and write down what yours does for each:
+
+| Part | Question | Examples |
+|---|---|---|
+| Context | what does it read? | system prompt, project instructions, skills, summaries of old turns |
+| Loop | when does it stop? | no more tool calls, a limit of turns, a token budget |
+| Tools | what can it do? | read files, run tests, MCP servers, subagents |
+| Guardrails | what may it do? | allow lists, human approval, [hooks](https://code.claude.com/docs/en/hooks) that run before a tool |
+| Runtime | where does it run? | sandbox, git branch, saved sessions, logs |
+
+A rule in the prompt is a request. A rule in the harness is a limit: the model cannot talk its way past code.
+
+**Worked example.** The loop in 3.1 has one tool, and that tool only reads. Once your agent can also write, every
+call should pass through one place. This wrapper adds an allow list, an approval and a retry. Here each tool returns
+its result and raises an exception when it fails; the wrapper returns the text and the `is_error` flag from 3.1:
+
+```python
+def run_tool(name, args, tools, approve, tries=2):
+    """tools: {name: (function, writes)}. Returns (text for the model, is_error)."""
+    if name not in tools:
+        return f"error: there is no tool called {name}. Available: {', '.join(tools)}", True
+    function, writes = tools[name]
+    if writes and not approve(name, args):
+        return "denied: a person said no. Do not try it again; explain what you need.", True
+    for attempt in range(1 if writes else tries):   # never repeat a write blindly
+        try:
+            return str(function(**args))[:4000], False
+        except TimeoutError:
+            error = "error: the tool timed out"
+            if writes:
+                error += ", but it may have gone through. Check before you try again."
+        except Exception as e:
+            return f"error: {type(e).__name__}: {e}", True
+    return error, True
+```
+
+Errors go back to the model as text, so it can change its plan. Only reads are retried: if a payment times out, it
+may have gone through. Each tool sets its own time limit and raises `TimeoutError`; other libraries use their own
+exception (`subprocess.TimeoutExpired`, for example), so convert it inside the tool.
+
+**Common mistake.** Fixing every failure with one more line in the prompt.
+*How to spot it:* your prompt says "never" about something dangerous, and nothing in the code stops it.
+
+Source: [LangChain: the anatomy of an agent harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) ·
+[Anthropic: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents).
+
+### 3.10 Classic RAG or agentic RAG
+
+**Why it matters.** Classic RAG searches once and answers with whatever came back. If the search missed, the model
+still answers, and it sounds just as sure. Agentic RAG lets the model look at the results and search again, but
+every extra step costs time and tokens. You want the simplest one that answers your questions.
+
+**How.** Start at the top and go down only when your eval (lesson 3.8) shows that you need it:
+
+| Option | How it works | Use it when |
+|---|---|---|
+| No retrieval | put all the documents in the prompt and cache them | they fit in the window; Anthropic suggests this under about 200,000 tokens |
+| Classic RAG | search once, take the top chunks, answer | one search usually finds the answer |
+| Better search | add keyword search, context for each chunk and reranking | the answer is in the documents, but the search misses it |
+| Agentic RAG | the model picks the source, checks the results and searches again | questions need several searches or several sources |
+
+Better search often goes further than expected: Anthropic reports 49% fewer failed retrievals with its contextual
+method, and 67% fewer with reranking on top
+([contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval)).
+
+**Worked example.** "Can a customer in Honduras return a product bought on sale?"
+
+```text
+Classic: search(question) → 5 chunks about returns, none about sales → answers "yes, within 30 days" (wrong)
+
+Agentic: search("return policy")             → 30 days, "see exceptions by country"
+         enough? no, the sale and the country are missing
+         search("return exceptions Honduras") → sale items: exchange only
+         enough? yes → "Exchange only, no refund", with both sources
+```
+
+The check in the middle is the important part. Give it a limit, for example 3 searches, and a way out: "I did not
+find it" is a valid answer.
+
+**Common mistake.** Building agents, graphs and several databases before measuring a single search.
+*How to spot it:* you cannot say in how many of your test questions the right chunk was among the results. Measure
+that first; if the chunk never arrives, a better prompt will not help.
+
+Source: [Agentic RAG survey, Singh et al., 2025](https://arxiv.org/abs/2501.09136) ·
+[Corrective RAG, Yan et al., 2024](https://arxiv.org/abs/2401.15884) ·
+[cache augmented generation, Chan et al., 2024](https://arxiv.org/abs/2412.15605).
+
 ## Exercises
 
 1. **Run the loop.** Run the agent above on your own repo. Add a second tool `list_files`. *Check:* the agent
@@ -334,6 +442,13 @@ Source: [Anthropic: demystifying evals for AI agents](https://www.anthropic.com/
    call graph (your IDE's "find references" or a code graph server). *Check:* list what each method missed and why.
 6. **Tiny eval.** Write 5 tasks for your agent with an automatic end state check, and run each 3 times.
    *Check:* a table like the one in lesson 3.8, before and after one change.
+7. **Prompt or code.** List every "never" in your agent's instructions. Pick one about an action, such as "never
+   delete files without asking", and move it into the harness with `run_tool` from lesson 3.9. A first `approve` can be
+   `lambda name, args: input(f"{name} {args}? y/n ") == "y"`. *Check:* ask the agent to break that rule; the code
+   stops it.
+8. **Did the chunk arrive?** Write 10 questions about documents you know and note where each answer is. Run one
+   search for each; plain text search is fine. *Check:* count how many times the right passage was in the
+   results, before you touch the prompt.
 
 **Exercises that check themselves.** Complete the file, then run the command. They work offline, with no API
 key and only the Python standard library ([how they work](../../exercises/)).
@@ -365,3 +480,4 @@ key and only the Python standard library ([how they work](../../exercises/)).
 - [ ] My agents treat tool output as data and ask before irreversible actions.
 - [ ] I watch the token count of every step and decide what stays in the context.
 - [ ] I have a small eval with several runs per task, and I run it after every change.
+- [ ] The dangerous actions of my agent are stopped by code, not only by the prompt.
