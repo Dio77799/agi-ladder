@@ -81,7 +81,7 @@ python scripts/check_links.py   # every link still works
 ## Maintainers
 
 - [@Dio77799](https://github.com/Dio77799) (lead)
-- [@joshuakaiser](https://github.com/joshuakaiser)
+- [@JOSHUAKAISER04](https://github.com/JOSHUAKAISER04)
 
 ## Contributors
 

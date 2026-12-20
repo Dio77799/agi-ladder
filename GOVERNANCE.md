@@ -7,7 +7,7 @@ AGI Ladder is small today and built to grow. These rules exist from day one so t
 | Role | Who | Can |
 |---|---|---|
 | **Lead maintainer** | [@Dio77799](https://github.com/Dio77799) | everything below, plus final say on ties, releases and governance changes |
-| **Maintainer** | [@joshuakaiser](https://github.com/joshuakaiser) | approve issues, review and merge pull requests, manage labels and Discussions |
+| **Maintainer** | [@JOSHUAKAISER04](https://github.com/JOSHUAKAISER04) | approve issues, review and merge pull requests, manage labels and Discussions |
 | **Reviewer** | earned (see below) | review pull requests in their level; their approval counts as one of the two reviews |
 | **Contributor** | anyone | open issues, propose content, send pull requests for issues open for work |
 
