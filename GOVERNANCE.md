@@ -9,14 +9,16 @@ AGI Ladder is small today and built to grow. These rules exist from day one so t
 | **Lead maintainer** | [@Dio77799](https://github.com/Dio77799) | everything below, plus final say on ties, releases and governance changes |
 | **Maintainer** | [@joshuakaiser](https://github.com/joshuakaiser) | approve issues, review and merge pull requests, manage labels and Discussions |
 | **Reviewer** | earned (see below) | review pull requests in their level; their approval counts as one of the two reviews |
-| **Contributor** | anyone | open issues, propose content, send pull requests for approved issues |
+| **Contributor** | anyone | open issues, propose content, send pull requests for issues open for work |
 
 ## How work gets in
 
-1. **Issue first.** Every change from outside the maintainer team starts as an issue using one of the templates.
-2. **Approval.** A maintainer reviews the proposal within 7 days and adds the `approved` label, asks for changes, or
-   closes it with a reason. No label, no pull request.
-3. **Pull request.** It must say `Closes #<issue>`. If the issue is not approved, the approval check fails and a maintainer closes the pull request.
+1. **Issue first.** Every change from outside the maintainer team starts from an issue. Issues labeled
+   `good first issue` or `help wanted` are already open for work: comment to take one and start.
+2. **Approval.** For a new proposal, a maintainer replies within 7 days and adds the `approved` label, asks for
+   changes, or closes it with a reason.
+3. **Pull request.** It must say `Closes #<issue>`. If the issue is not open for work, the approval check fails and a
+   maintainer helps the contributor find or open the right issue before closing anything.
 4. **Review.** CodeRabbit reviews first. Then one maintainer approval is needed; changes to `GOVERNANCE.md`,
    `LICENSE` or `.github/` need both maintainers.
 5. **Merge.** Squash merge, with the contributor credited.
