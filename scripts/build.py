@@ -61,7 +61,7 @@ def exercises_index() -> str:
         GENERATED_NOTE, "", "# Exercises that check themselves", "",
         "Each exercise is a small file you complete: a prompt, a tool definition, an agent loop, an evaluator or a",
         "policy. A script checks it on your machine with clear messages. It runs offline, needs no API key and uses",
-        "only the Python standard library (3.10 or newer).", "",
+        "only the Python standard library. Checks run on Python 3.10, 3.12 and 3.13.", "",
         "```bash",
         "python scripts/check_exercise.py --list                      # see them all",
         "python scripts/check_exercise.py 1-chatbots/prompt-anatomy   # check your work",
