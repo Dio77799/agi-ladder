@@ -88,6 +88,7 @@ python scripts/check_links.py   # every link still works
 Thank you to everyone who has helped build AGI Ladder. When your pull request is merged, a maintainer adds you here.
 
 - [@KripakaraMN15](https://github.com/KripakaraMN15): light theme with system preference detection (#6)
+- [@dharamdan01](https://github.com/dharamdan01): checks on Python 3.10, 3.12 and 3.13 (#24)
 
 ## License
 
