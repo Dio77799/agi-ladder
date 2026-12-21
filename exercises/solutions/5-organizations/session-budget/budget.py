@@ -23,32 +23,33 @@ def run_session(turns, budget_tokens, handoff_tokens=5000):
         context = next_context
         completed += 1
 
+    warned = budget_tokens > 0 and total >= 0.8 * budget_tokens
+    warning = (
+        f"Warning: {total} of {budget_tokens} tokens used "
+        f"({total / budget_tokens:.0%} of the budget)."
+        if warned
+        else None
+    )
     if stopped:
         handoff = (
-            f"Stopped after {completed} turn(s): {total} of "
-            f"{budget_tokens} tokens used. Start a new session "
-            "from this handoff instead of continuing this one."
+            f"Handoff: completed {completed} turns; "
+            f"total charged {total} tokens of a {budget_tokens} token budget; "
+            f"final context {context} tokens. "
+            "Start a new session from this handoff instead of continuing this one."
         )
     else:
         handoff = (
-            f"Completed {completed} turn(s): {total} of "
-            f"{budget_tokens} tokens used."
+            f"Handoff: completed {completed} turns; "
+            f"total charged {total} tokens of a {budget_tokens} token budget; "
+            f"final context {context} tokens."
         )
-
     return {
         "completed_turns": completed,
         "total_tokens": total,
         "remaining_tokens": budget_tokens - total,
         "final_context_tokens": context,
         "stopped": stopped,
+        "warned": warned,
+        "warning": warning,
         "handoff": handoff,
     }
-
-
-def main():
-    result = run_session([8000, 12000, 20000, 30000], budget_tokens=50000)
-    print(result)
-
-
-if __name__ == "__main__":
-    main()
