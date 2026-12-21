@@ -2,8 +2,9 @@
 
 Complete run_session. Each turn adds its cost to the context, and the
 whole context is charged again on that turn, so a long session pays
-roughly the square of its length. Stop before the turn that would
-take the total charged tokens over the budget, and leave a handoff.
+roughly the square of its length. Warn once 80% of the budget is used.
+Stop before the turn that would take the total charged tokens over the
+budget, and leave a handoff.
 """
 
 
@@ -15,8 +16,10 @@ def run_session(turns, budget_tokens, handoff_tokens=5000):
     handoff_tokens: context inherited from the previous session.
 
     Return a dict with completed_turns, total_tokens, remaining_tokens,
-    final_context_tokens, stopped, and handoff. Raise ValueError for
-    negative inputs.
+    final_context_tokens, stopped, warned, warning, and handoff.
+    warned is True once total_tokens reaches 80% of budget_tokens, and
+    warning is then a short message (None before that). Raise ValueError
+    for negative inputs.
     """
     raise NotImplementedError("complete run_session")
 
