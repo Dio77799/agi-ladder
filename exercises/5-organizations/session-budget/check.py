@@ -1,59 +1,113 @@
-"""Offline checker for the session-budget exercise."""
+"""Checks for exercise 5-organizations/session-budget: offline, no API key."""
+from __future__ import annotations
 
-import importlib.util
+import random
+import re
 from pathlib import Path
 
-
-def load_budget():
-    path = Path(__file__).with_name("budget.py")
-    spec = importlib.util.spec_from_file_location("budget", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+import common
+from common import attempt
 
 
-def check(name, condition):
-    if not condition:
-        raise AssertionError(name)
-    print(f"PASS {name}")
+def expected(turns, budget_tokens, handoff_tokens):
+    """The checker's own reference run, whatever the student module says."""
+    context = handoff_tokens
+    total = 0
+    completed = 0
+    stopped = False
+    for cost in turns:
+        next_context = context + cost
+        if total + next_context > budget_tokens:
+            stopped = True
+            break
+        total += next_context
+        context = next_context
+        completed += 1
+    return {
+        "completed_turns": completed,
+        "total_tokens": total,
+        "remaining_tokens": budget_tokens - total,
+        "final_context_tokens": context,
+        "stopped": stopped,
+        "warned": budget_tokens > 0 and total >= 0.8 * budget_tokens,
+    }
 
 
-def main():
-    run_session = load_budget().run_session
+def check(folder: Path) -> list[tuple[bool, str]]:
+    path = folder / "budget.py"
+    if not path.is_file():
+        return [(False, "budget.py not found")]
+    try:
+        mod = common.load_module(path, "budget")
+    except Exception as exc:
+        return [(False, f"budget.py does not load: {type(exc).__name__}: {exc}")]
+    run = mod.run_session
 
-    result = run_session([1000, 2000, 3000], budget_tokens=30000)
-    check("all turns fit", result["completed_turns"] == 3)
-    check("context is re-charged", result["total_tokens"] == 25000)
-    check("remaining budget", result["remaining_tokens"] == 5000)
-    check("final context", result["final_context_tokens"] == 11000)
-    check("not stopped", result["stopped"] is False)
+    def fits():
+        result = run([1000, 2000, 3000], budget_tokens=30000)
+        assert result["completed_turns"] == 3, result
+        assert result["total_tokens"] == 25000, result
+        assert result["remaining_tokens"] == 5000, result
+        assert result["final_context_tokens"] == 11000, result
+        assert result["stopped"] is False, result
 
-    result = run_session([1000, 2000, 3000], budget_tokens=20000)
-    check("stops before breaking budget", result["completed_turns"] == 2)
-    check("stopped flag", result["stopped"] is True)
-    check("total stays within budget", result["total_tokens"] == 14000)
-    check("handoff names completed turns", "2" in result["handoff"])
+    def stops_before_breaking():
+        result = run([1000, 2000, 3000], budget_tokens=20000)
+        assert result["completed_turns"] == 2, result
+        assert result["total_tokens"] == 14000, result
+        assert result["stopped"] is True, result
+        assert re.search(r"\b2\s+turns?\b", result["handoff"]), result["handoff"]
 
-    result = run_session([1], budget_tokens=0, handoff_tokens=0)
-    check("zero budget stops first turn", result["completed_turns"] == 0)
-    check("zero budget spends nothing", result["total_tokens"] == 0)
+    def warns_at_eighty_percent():
+        result = run([6000, 4000], budget_tokens=20000, handoff_tokens=0)
+        assert result["total_tokens"] == 16000, result
+        assert result["warned"] is True, result
+        assert result["warning"] and "80%" in result["warning"], result
+        quiet = run([1000], budget_tokens=20000)
+        assert quiet["warned"] is False, quiet
+        assert quiet["warning"] is None, quiet
 
-    result = run_session([], budget_tokens=1000)
-    check("empty run completes", result["completed_turns"] == 0 and not result["stopped"])
+    def empty_and_zero():
+        result = run([], budget_tokens=10000)
+        assert result["completed_turns"] == 0, result
+        assert result["total_tokens"] == 0, result
+        assert result["stopped"] is False, result
+        assert result["warned"] is False, result
+        result = run([1000], budget_tokens=0, handoff_tokens=0)
+        assert result["completed_turns"] == 0, result
+        assert result["stopped"] is True, result
 
-    result = run_session([0], budget_tokens=4999)
-    check("handoff counts from first turn", result["completed_turns"] == 0)
+    def negatives_raise():
+        for call in (
+            lambda: run([1000], budget_tokens=-1),
+            lambda: run([1000], budget_tokens=10000, handoff_tokens=-1),
+            lambda: run([-1000], budget_tokens=10000),
+        ):
+            try:
+                call()
+            except ValueError:
+                continue
+            raise AssertionError("negative input did not raise ValueError")
 
-    for turns, budget, handoff in [([], -1, 0), ([-1], 1000, 0), ([], 1000, -1)]:
-        try:
-            run_session(turns, budget_tokens=budget, handoff_tokens=handoff)
-        except ValueError:
-            pass
-        else:
-            raise AssertionError("negative inputs must raise ValueError")
-    print("PASS negative inputs rejected")
-    print("All checks passed.")
+    def random_budgets_match_reference():
+        rng = random.Random(20261221)
+        for _ in range(25):
+            turns = [rng.randrange(0, 9001, 500) for _ in range(rng.randrange(0, 7))]
+            budget = rng.randrange(0, 60001, 1000)
+            handoff = rng.randrange(0, 10001, 500)
+            result = run(turns, budget_tokens=budget, handoff_tokens=handoff)
+            want = expected(turns, budget, handoff)
+            for key, value in want.items():
+                assert result[key] == value, (turns, budget, handoff, key, result, want)
+            assert (result["warning"] is None) == (not result["warned"]), result
+            pattern = rf"\b{want['completed_turns']}\s+turns?\b"
+            assert re.search(pattern, result["handoff"]), result["handoff"]
 
-
-if __name__ == "__main__":
-    main()
+    return [
+        attempt("all turns fit and the context is re-charged", fits),
+        attempt("stops before breaking the budget, handoff says the turns", stops_before_breaking),
+        attempt("warns at 80% of the budget, quiet below it", warns_at_eighty_percent),
+        attempt("empty turns and a zero budget", empty_and_zero),
+        attempt("negative inputs raise ValueError", negatives_raise),
+        attempt("random budgets match the reference run", random_budgets_match_reference),
+    ]
