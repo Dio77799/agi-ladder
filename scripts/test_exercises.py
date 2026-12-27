@@ -6,6 +6,7 @@ Used in CI. Exit 1 if something is wrong.
 from __future__ import annotations
 
 import sys
+import unittest
 
 sys.dont_write_bytecode = True
 
@@ -55,7 +56,9 @@ def main() -> int:
     for e in errors:
         print("ERROR", e)
     print(f"test_exercises: {len(exercises)} exercise(s), {len(errors)} problem(s)")
-    return 1 if errors else 0
+    suite = unittest.defaultTestLoader.loadTestsFromName("test_timeouts")
+    timeouts = unittest.TextTestRunner().run(suite)
+    return 1 if errors or not timeouts.wasSuccessful() else 0
 
 
 if __name__ == "__main__":

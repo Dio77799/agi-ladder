@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import importlib.util
 import re
-import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -198,43 +197,35 @@ def load_module(path: Path, name: str = "exercise"):
 TEST_SECONDS = 5   # one exercise test may run this long before it counts as stuck
 
 
-def run_with_timeout(fn, seconds: float):
-    """Run fn() in a daemon thread. Returns ("ok", value), ("error", exception) or ("timeout", None).
+# Set by the exercise worker. Local test functions stay in that process, including
+# closures over a learner's module, which cannot be sent to a spawned process.
+test_runner = None
 
-    A stuck thread (for example `while True: pass`) is left behind as a daemon, so it cannot keep the process alive.
-    """
-    box: dict = {}
 
-    def target():
+def test_hint(name: str, test, seconds: float, timeout_hint: str) -> str | None:
+    """Turn a test's outcome into a hint that can survive a worker restart."""
+    def evaluate():
         try:
-            box["value"] = fn()
-        except BaseException as exc:  # report everything, including SystemExit from student code
-            box["error"] = exc
+            hint = test()
+            return None if hint is None else str(hint)
+        except NotImplementedError:
+            return "not written yet (the function still raises NotImplementedError)"
+        except BaseException as exc:  # including SystemExit from student code
+            return f"crashed with {type(exc).__name__}: {exc}"
 
-    thread = threading.Thread(target=target, daemon=True)
-    thread.start()
-    thread.join(seconds)
-    if thread.is_alive():
-        return "timeout", None
-    return ("error", box["error"]) if "error" in box else ("ok", box.get("value"))
+    if test_runner is None:
+        raise RuntimeError("Run exercise tests through scripts/check_exercise.py")
+    return test_runner(name, evaluate, seconds, timeout_hint)
+
+
+def result(message: str, hint: str | None) -> tuple[bool, str]:
+    return hint is None, message if hint is None else f"{message}: {hint}"
 
 
 def attempt(results: list, message: str, test, seconds: float = TEST_SECONDS) -> None:
-    """Run one exercise test. `test()` returns None when it passes, or a hint when it fails.
-
-    Unwritten code (NotImplementedError), crashes and endless loops become a failed check with a clear hint,
-    never a traceback or a hang.
-    """
-    status, value = run_with_timeout(test, seconds)
-    if status == "timeout":
-        hint = f"still running after {seconds} seconds; look for a loop that never ends"
-    elif status == "error" and isinstance(value, NotImplementedError):
-        hint = "not written yet (the function still raises NotImplementedError)"
-    elif status == "error":
-        hint = f"crashed with {type(value).__name__}: {value}"
-    else:
-        hint = value
-    results.append((hint is None, message if hint is None else f"{message}: {hint}"))
+    """Run one exercise test. `test()` returns None when it passes, or a hint when it fails."""
+    hint = test_hint(message, test, seconds, f"still running after {seconds} seconds; look for a loop that never ends")
+    results.append(result(message, hint))
 
 
 def public(items: list[dict]) -> list[dict]:
