@@ -528,7 +528,7 @@ window.LADDER = {
    "level": 5,
    "lesson": "5.9",
    "summary": "Fill an approval table for an agent team and replay a day of requests to see which ones it blocks.",
-   "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/5-organizations/approval-table"
+   "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/5-organizations/approval-table"   },   {    "id": "5-organizations/session-budget",    "title": "A session budget that stops the run",    "level": 5,    "lesson": "5.8",    "summary": "Stop a run before the session budget is spent, then hand off.",    "url": "https://github.com/Dio77799/agi-ladder/tree/main/exercises/5-organizations/session-budget"
   }
  ],
  "awesome": [

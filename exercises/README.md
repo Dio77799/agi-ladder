@@ -19,6 +19,7 @@ python scripts/check_exercise.py 1-chatbots/prompt-anatomy   # check your work
 | 3 Agents | [Write the agent loop](3-agents/agent-loop/) | 3.1 | Write the tool use loop from lesson 3.1 and test it against a scripted model, offline and without an API key. |
 | 4 Innovators | [Build an evaluator that cannot be cheated](4-innovators/build-the-evaluator/) | 4.2 | Make a scoring script strong enough to catch a function that memorized the examples, three bugs and a crash. |
 | 5 Organizations | [Write who approves what](5-organizations/approval-table/) | 5.9 | Fill an approval table for an agent team and replay a day of requests to see which ones it blocks. |
+| 5 Organizations | [A session budget that stops the run](5-organizations/session-budget/) | 5.8 | Stop a run before the session budget is spent, then hand off. |
 
 Every exercise has a reference solution in [solutions/](solutions/). Try first, then compare.
 To add an exercise, see [CONTRIBUTING.md](../CONTRIBUTING.md#exercises).

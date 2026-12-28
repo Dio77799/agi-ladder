@@ -311,6 +311,7 @@ How do we know how far up the ladder we are? Three serious attempts to measure i
 **Exercises that check themselves.** Complete the file, then run the command. They work offline, with no API
 key and only the Python standard library ([how they work](../../exercises/)).
 
+- [A session budget that stops the run](../../exercises/5-organizations/session-budget/): `python scripts/check_exercise.py 5-organizations/session-budget`
 - [Write who approves what](../../exercises/5-organizations/approval-table/): `python scripts/check_exercise.py 5-organizations/approval-table`
 
 ## Grab and go
