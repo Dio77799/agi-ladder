@@ -94,52 +94,47 @@ def check(folder: Path) -> list[tuple[bool, str]]:
     results: list[tuple[bool, str]] = []
     candidates = {"correct": correct, "correct_by_hand": correct_by_hand, "crasher": crasher,
                   "memorizer": memorizer, "drops_seconds": drops_seconds, "lenient": lenient, "any_order": any_order}
-    scores: dict[str, tuple[str, object]] = {}
+
+    def evaluate(name):
+        got = mod.score(wrap(candidates[name]))
+        if name in ("correct", "correct_by_hand"):
+            if got != 1.0:
+                return f"a correct parse_duration scored {got}; one of your expected values is wrong"
+        elif name == "crasher":
+            if got != 0.0:
+                return f"a function that always crashes scored {got}; count a crash as a wrong answer"
+        elif not isinstance(got, (int, float)) or not 0.0 <= got < 1.0:
+            return f"it scored {got}, the same as a correct one; {hints[name]}"
+
+    hints = {
+        "memorizer": "add valid cases the spec examples do not show",
+        "drops_seconds": "add a case that uses all three units",
+        "lenient": 'add inputs that must raise ValueError, such as "abc"',
+        "any_order": 'add a case like "1m1h"',
+    }
+    # Only the hint needs to survive a timeout. Keep learner-defined values in the worker.
+    failures = {}
     order = list(candidates)
     random.shuffle(order)
     for name in order:
-        fn = wrap(candidates[name])
-        scores[name] = common.run_with_timeout(lambda fn=fn: mod.score(fn), common.TEST_SECONDS)
-
-    def score_of(name):
-        status, value = scores[name]
-        if status == "timeout":
-            raise TimeoutError(f"score() was still running after {common.TEST_SECONDS} seconds")
-        if status == "error":
-            raise value
-        return value
-
-    def fair():
-        for name in ("correct", "correct_by_hand"):
-            got = score_of(name)
-            if got != 1.0:
-                return f"a correct parse_duration scored {got}; one of your expected values is wrong"
-
-    def survives_crash():
-        got = score_of("crasher")
-        if got != 0.0:
-            return f"a function that always crashes scored {got}; count a crash as a wrong answer"
-
-    def catches(name, hint):
-        def test():
-            got = score_of(name)
-            if not isinstance(got, (int, float)) or not 0.0 <= got < 1.0:
-                return f"it scored {got}, the same as a correct one; {hint}"
-        return test
+        failures[name] = common.test_hint(
+            name, lambda name=name: evaluate(name), common.TEST_SECONDS,
+            f"crashed with TimeoutError: score() was still running after {common.TEST_SECONDS} seconds",
+        )
 
     def stable():
         fn = wrap(drops_seconds)
         if mod.score(fn) != mod.score(fn):
             return "two runs gave different scores; an evaluator must be repeatable"
 
-    attempt(results, "two different correct functions score 1.0", fair)
-    attempt(results, "a crashing function scores 0.0 and the evaluator keeps going", survives_crash)
-    attempt(results, "catches a function that memorized the examples",
-            catches("memorizer", "add valid cases the spec examples do not show"))
-    attempt(results, "catches the bug with hours, minutes and seconds together",
-            catches("drops_seconds", "add a case that uses all three units"))
-    attempt(results, "catches a function that accepts bad input",
-            catches("lenient", "add inputs that must raise ValueError, such as \"abc\""))
-    attempt(results, "catches units in the wrong order", catches("any_order", "add a case like \"1m1h\""))
+    def report(message, hint):
+        results.append(common.result(message, hint))
+
+    report("two different correct functions score 1.0", failures["correct"] or failures["correct_by_hand"])
+    report("a crashing function scores 0.0 and the evaluator keeps going", failures["crasher"])
+    report("catches a function that memorized the examples", failures["memorizer"])
+    report("catches the bug with hours, minutes and seconds together", failures["drops_seconds"])
+    report("catches a function that accepts bad input", failures["lenient"])
+    report("catches units in the wrong order", failures["any_order"])
     attempt(results, "gives the same score twice", stable)
     return results
